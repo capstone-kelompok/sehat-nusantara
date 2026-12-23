@@ -23,7 +23,7 @@ Aplikasi web **Klinik Pratama Sehat Nusantara** (Kota Kediri) berbasis frontend 
 | 2 | Divia | `@civiliath` | `layanan.html` | Layanan Klinik & `Location` | `feat/layanan` |
 | 3 | Afif | `@adiwangsae` | `dokter.html` | Dokter, `Practitioner` & jadwal praktik | `feat/dokter` |
 | 4 | Raffi | `@RaffiRamadhan02` | `pendaftaran.html` | Pendaftaran, `Patient`, validasi NIK 16 digit & IHS Number | `feat/pendaftaran` |
-| 5 | Beta | `@bees55` | `antrean.html` | Halaman tambahan Antrean poli, `Encounter` & preview JSON FHIR SATUSEHAT | `feat/antrean-satusehat` |
+| 5 | Beta | `@bees55` | `antrean.html` | Halaman antrean poli & monitoring status kunjungan pasien (Encounter) | `feat/antrean-satusehat` |
 
 ---
 
