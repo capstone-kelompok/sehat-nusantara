@@ -483,3 +483,225 @@ if (formDaftar) {
   // Setelah modal ditutup, formulir dikosongkan kembali
   $("modalRingkasan").addEventListener("hidden.bs.modal", resetFormulir);
 }
+
+// ===== Halaman: Layanan (PIC: Divia) =====
+const wadahLayanan = document.getElementById("daftarLayanan");
+if (wadahLayanan) {
+  const dataUnitLayanan = [
+    {
+      anchorId: "poli-umum",
+      id: "loc-poli-umum-001",
+      kodeUnit: "POLI-UMUM-01",
+      kodePoli: "UMUM",
+      nama: "Poliklinik Umum",
+      ikon: "bi-heart-pulse",
+      kategori: "Kuratif Dasar",
+      deskripsi: "Pemeriksaan keluhan kesehatan sehari-hari untuk semua usia.",
+      lokasiRingkas: "Gedung Utama, Lantai 1 — Ruang 101",
+      jamRingkas: "Senin - Sabtu, 08.00 - 18.00 WIB",
+      layanan: [
+        "Pemeriksaan kesehatan umum",
+        "Penanganan demam, batuk, dan flu",
+        "Surat keterangan sehat"
+      ],
+      prosedur: [
+        "Siapkan identitas KTP/NIK 16 digit saat pendaftaran.",
+        "Datang 15 menit sebelum jadwal pemeriksaan.",
+        "Cocok sebagai pintu pertama jika belum yakin memilih poli."
+      ]
+    },
+    {
+      anchorId: "poli-gigi",
+      id: "loc-poli-gigi-002",
+      kodeUnit: "POLI-GIGI-02",
+      kodePoli: "GIGI",
+      nama: "Poliklinik Gigi",
+      ikon: "bi-emoji-smile",
+      kategori: "Gigi & Mulut",
+      deskripsi: "Perawatan kesehatan gigi dan mulut untuk anak hingga dewasa.",
+      lokasiRingkas: "Gedung Utama, Lantai 1 — Ruang 102",
+      jamRingkas: "Senin - Jumat, 09.00 - 18.00 WIB",
+      layanan: [
+        "Pemeriksaan dan pembersihan karang gigi",
+        "Tambal gigi",
+        "Konsultasi gigi anak"
+      ],
+      prosedur: [
+        "Lakukan pendaftaran dengan memilih Poli Gigi.",
+        "Informasikan riwayat alergi obat bila ada.",
+        "Disarankan pemeriksaan gigi rutin setiap 6 bulan."
+      ]
+    },
+    {
+      anchorId: "poli-kia",
+      id: "loc-poli-kia-003",
+      kodeUnit: "POLI-KIA-03",
+      kodePoli: "KIA",
+      nama: "Poliklinik KIA",
+      ikon: "bi-people",
+      kategori: "Ibu & Anak",
+      deskripsi: "Pelayanan kesehatan ibu hamil, ibu menyusui, bayi, dan anak.",
+      lokasiRingkas: "Gedung Utama, Lantai 2 — Ruang 201",
+      jamRingkas: "Senin - Jumat, 08.00 - 14.00 WIB",
+      layanan: [
+        "Pemeriksaan kehamilan",
+        "Imunisasi dasar anak",
+        "Pemantauan tumbuh kembang"
+      ],
+      prosedur: [
+        "Bawa Buku KIA jika sudah memilikinya.",
+        "Catat riwayat imunisasi atau kontrol sebelumnya.",
+        "Pastikan anak dalam kondisi sehat sebelum jadwal imunisasi."
+      ]
+    },
+    {
+      anchorId: "poli-gizi",
+      id: "loc-poli-gizi-004",
+      kodeUnit: "POLI-GIZI-04",
+      kodePoli: "GIZI",
+      nama: "Poliklinik Gizi",
+      ikon: "bi-egg-fried",
+      kategori: "Gizi Klinik",
+      deskripsi: "Konsultasi pola makan dan status gizi sesuai kebutuhan Anda.",
+      lokasiRingkas: "Gedung Utama, Lantai 2 — Ruang 202",
+      jamRingkas: "Senin - Kamis, 09.00 - 13.00 WIB",
+      layanan: [
+        "Konsultasi gizi dan diet",
+        "Penilaian status gizi",
+        "Edukasi gizi anak"
+      ],
+      prosedur: [
+        "Catat makanan yang dikonsumsi 2-3 hari sebelum konsultasi.",
+        "Bawa hasil pemeriksaan laboratorium terbaru jika ada."
+      ]
+    }
+  ];
+
+  const inputCari = document.getElementById("cariLayanan");
+  const selectKategori = document.getElementById("filterKategori");
+  const infoHasil = document.getElementById("infoHasilLayanan");
+  const emptyState = document.getElementById("emptyStateLayanan");
+  const tombolReset = document.getElementById("resetFilterLayanan");
+  const tombolResetEmpty = document.getElementById("resetDariEmpty");
+  const formFilter = document.getElementById("formFilterLayanan");
+  const modalEl = document.getElementById("modalDetailLokasi");
+
+  function amankanHtmlLayanan(teks) {
+    return String(teks)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buatKartuLayanan(item) {
+    return `
+      <div class="col-md-6">
+        <article class="card" id="${amankanHtmlLayanan(item.anchorId)}">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="ikon-poli flex-shrink-0"><i class="bi ${amankanHtmlLayanan(item.ikon)}" aria-hidden="true"></i></div>
+              <div>
+                <h2 class="card-title h4 mb-1">${amankanHtmlLayanan(item.nama)}</h2>
+                <span class="kode-simulasi">${amankanHtmlLayanan(item.kodeUnit)}</span>
+              </div>
+            </div>
+            <div class="mb-2"><span class="badge badge-poli">${amankanHtmlLayanan(item.kategori)}</span></div>
+            <p class="card-text">${amankanHtmlLayanan(item.deskripsi)}</p>
+            <ul class="list-unstyled meta-lokasi mb-3">
+              <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>${amankanHtmlLayanan(item.lokasiRingkas)}</span></li>
+              <li><i class="bi bi-clock" aria-hidden="true"></i><span>${amankanHtmlLayanan(item.jamRingkas)}</span></li>
+            </ul>
+            <div class="baris-tombol mt-auto">
+              <a href="pendaftaran.html?poli=${encodeURIComponent(item.kodePoli)}" class="btn btn-aksen flex-grow-1">Daftar</a>
+              <button type="button" class="btn btn-garis" data-detail-lokasi="${amankanHtmlLayanan(item.id)}">Detail</button>
+              <button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled aria-disabled="true" title="Halaman antrean belum tersedia"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Cek Antrean (Segera Hadir)</button>
+            </div>
+          </div>
+        </article>
+      </div>`;
+  }
+
+  function terapkanFilterLayanan() {
+    if (!inputCari || !selectKategori || !infoHasil || !emptyState) return;
+    const kata = inputCari.value.trim().toLowerCase();
+    const kategori = selectKategori.value;
+
+    const hasil = dataUnitLayanan.filter((item) => {
+      const cocokKategori = kategori === "SEMUA" || item.kategori === kategori;
+      const gabunganTeks = [
+        item.nama,
+        item.kodeUnit,
+        item.deskripsi,
+        item.kategori,
+        item.lokasiRingkas,
+        item.jamRingkas,
+        item.layanan.join(" ")
+      ].join(" ").toLowerCase();
+      const cocokKata = kata === "" || gabunganTeks.includes(kata);
+      return cocokKategori && cocokKata;
+    });
+
+    infoHasil.textContent = "Menampilkan " + hasil.length + " dari " + dataUnitLayanan.length + " unit layanan.";
+
+    if (hasil.length === 0) {
+      wadahLayanan.innerHTML = "";
+      wadahLayanan.classList.add("d-none");
+      emptyState.classList.remove("d-none");
+    } else {
+      emptyState.classList.add("d-none");
+      wadahLayanan.classList.remove("d-none");
+      wadahLayanan.innerHTML = hasil.map(buatKartuLayanan).join("");
+    }
+  }
+
+  function resetFilterLayanan() {
+    if (!inputCari || !selectKategori) return;
+    inputCari.value = "";
+    selectKategori.value = "SEMUA";
+    terapkanFilterLayanan();
+    inputCari.focus();
+  }
+
+  function bukaModalDetailLayanan(idLokasi) {
+    const item = dataUnitLayanan.find((p) => p.id === idLokasi);
+    if (!item || !modalEl) return;
+
+    const elJudul = document.getElementById("modalDetailLokasiLabel");
+    const elKode = document.getElementById("detailKode");
+    const elDeskripsi = document.getElementById("detailDeskripsi");
+    const elJenis = document.getElementById("detailJenisLayanan");
+    const elProsedur = document.getElementById("detailProsedur");
+    const elDaftar = document.getElementById("detailTautanDaftar");
+
+    if (elJudul) elJudul.textContent = item.nama;
+    if (elKode) elKode.textContent = item.kodeUnit;
+    if (elDeskripsi) elDeskripsi.textContent = item.deskripsi;
+    if (elJenis) elJenis.innerHTML = item.layanan.map((l) => "<li>" + amankanHtmlLayanan(l) + "</li>").join("");
+    if (elProsedur) elProsedur.innerHTML = item.prosedur.map((p) => "<li>" + amankanHtmlLayanan(p) + "</li>").join("");
+    if (elDaftar) elDaftar.href = "pendaftaran.html?poli=" + encodeURIComponent(item.kodePoli);
+
+    if (typeof bootstrap !== "undefined") {
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+  }
+
+  if (inputCari) inputCari.addEventListener("input", terapkanFilterLayanan);
+  if (selectKategori) selectKategori.addEventListener("change", terapkanFilterLayanan);
+  if (tombolReset) tombolReset.addEventListener("click", resetFilterLayanan);
+  if (tombolResetEmpty) tombolResetEmpty.addEventListener("click", resetFilterLayanan);
+
+  if (formFilter) {
+    formFilter.addEventListener("submit", function (e) {
+      e.preventDefault();
+      terapkanFilterLayanan();
+    });
+  }
+
+  wadahLayanan.addEventListener("click", function (e) {
+    const tombol = e.target.closest("[data-detail-lokasi]");
+    if (!tombol) return;
+    bukaModalDetailLayanan(tombol.dataset.detailLokasi);
+  });
+}
+// ===== Akhir Halaman: Layanan =====
