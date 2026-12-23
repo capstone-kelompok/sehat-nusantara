@@ -1,4 +1,4 @@
-# Sehat Nusantara — Web Klinik Pratama / SIMRS (Simulasi SATUSEHAT)
+# Sehat Nusantara — Web Klinik Pratama / SIMRS
 
 Aplikasi web **Klinik Pratama Sehat Nusantara** (Kota Kediri) berbasis frontend statis sebagai prototipe Sistem Informasi Manajemen Rumah Sakit/Klinik (SIMRS) dengan standar interoperabilitas **SATUSEHAT (HL7 FHIR R4)**.
 
