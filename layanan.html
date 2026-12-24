@@ -72,7 +72,7 @@
         </select>
       </div>
       <div class="col-12 col-sm-auto d-grid">
-        <button type="button" id="resetFilterLayanan" class="btn btn-garis btn-reset-layanan">Reset</button>
+        <button type="button" id="resetFilterLayanan" class="btn btn-garis btn-reset-layanan"><i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset</button>
       </div>
     </div>
     <p id="infoHasilLayanan" class="small mb-0 mt-3 text-body-secondary" aria-live="polite">Menampilkan 4 dari 4 unit layanan.</p>
@@ -97,7 +97,7 @@
       <div class="baris-tombol mt-auto">
         <a href="pendaftaran.html?poli=UMUM" class="btn btn-aksen flex-grow-1">Daftar</a>
         <button type="button" class="btn btn-garis" data-detail-lokasi="loc-poli-umum-001">Detail</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled aria-disabled="true" title="Halaman antrean belum tersedia"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Cek Antrean (Segera Hadir)</button>
+        <a href="#" class="btn btn-antrean w-100" data-cek-antrean="UMUM" title="Tautan halaman antrean akan dihubungkan setelah file antrean tersedia"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
       </div>
     </div></article></div>
 
@@ -118,7 +118,7 @@
       <div class="baris-tombol mt-auto">
         <a href="pendaftaran.html?poli=GIGI" class="btn btn-aksen flex-grow-1">Daftar</a>
         <button type="button" class="btn btn-garis" data-detail-lokasi="loc-poli-gigi-002">Detail</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled aria-disabled="true" title="Halaman antrean belum tersedia"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Cek Antrean (Segera Hadir)</button>
+        <a href="#" class="btn btn-antrean w-100" data-cek-antrean="GIGI" title="Tautan halaman antrean akan dihubungkan setelah file antrean tersedia"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
       </div>
     </div></article></div>
 
@@ -139,7 +139,7 @@
       <div class="baris-tombol mt-auto">
         <a href="pendaftaran.html?poli=KIA" class="btn btn-aksen flex-grow-1">Daftar</a>
         <button type="button" class="btn btn-garis" data-detail-lokasi="loc-poli-kia-003">Detail</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled aria-disabled="true" title="Halaman antrean belum tersedia"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Cek Antrean (Segera Hadir)</button>
+        <a href="#" class="btn btn-antrean w-100" data-cek-antrean="KIA" title="Tautan halaman antrean akan dihubungkan setelah file antrean tersedia"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
       </div>
     </div></article></div>
 
@@ -160,7 +160,7 @@
       <div class="baris-tombol mt-auto">
         <a href="pendaftaran.html?poli=GIZI" class="btn btn-aksen flex-grow-1">Daftar</a>
         <button type="button" class="btn btn-garis" data-detail-lokasi="loc-poli-gizi-004">Detail</button>
-        <button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled aria-disabled="true" title="Halaman antrean belum tersedia"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Cek Antrean (Segera Hadir)</button>
+        <a href="#" class="btn btn-antrean w-100" data-cek-antrean="GIZI" title="Tautan halaman antrean akan dihubungkan setelah file antrean tersedia"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
       </div>
     </div></article></div>
   </div>
@@ -201,9 +201,9 @@
           </div>
         </div>
       </div>
-      <div class="modal-footer flex-wrap">
+      <div class="modal-footer flex-wrap gap-2">
         <a id="detailTautanDaftar" href="pendaftaran.html" class="btn btn-aksen">Daftar ke Poli Ini</a>
-        <button type="button" class="btn btn-outline-secondary" disabled aria-disabled="true" title="Halaman antrean belum tersedia">Cek Antrean (Segera Hadir)</button>
+        <a id="detailTautanAntrean" href="#" class="btn btn-antrean" data-cek-antrean="" title="Tautan halaman antrean akan dihubungkan setelah file antrean tersedia"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
         <button type="button" class="btn btn-garis" data-bs-dismiss="modal">Tutup</button>
       </div>
     </div>

@@ -615,7 +615,7 @@ if (wadahLayanan) {
             <div class="baris-tombol mt-auto">
               <a href="pendaftaran.html?poli=${encodeURIComponent(item.kodePoli)}" class="btn btn-aksen flex-grow-1">Daftar</a>
               <button type="button" class="btn btn-garis" data-detail-lokasi="${amankanHtmlLayanan(item.id)}">Detail</button>
-              <button type="button" class="btn btn-outline-secondary btn-sm w-100" disabled aria-disabled="true" title="Halaman antrean belum tersedia"><i class="bi bi-hourglass-split me-1" aria-hidden="true"></i>Cek Antrean (Segera Hadir)</button>
+              <a href="#" class="btn btn-antrean w-100" data-cek-antrean="${amankanHtmlLayanan(item.kodePoli)}" title="Tautan halaman antrean akan dihubungkan setelah file antrean tersedia"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
             </div>
           </div>
         </article>
@@ -673,6 +673,7 @@ if (wadahLayanan) {
     const elJenis = document.getElementById("detailJenisLayanan");
     const elProsedur = document.getElementById("detailProsedur");
     const elDaftar = document.getElementById("detailTautanDaftar");
+    const elAntrean = document.getElementById("detailTautanAntrean");
 
     if (elJudul) elJudul.textContent = item.nama;
     if (elKode) elKode.textContent = item.kodeUnit;
@@ -680,6 +681,7 @@ if (wadahLayanan) {
     if (elJenis) elJenis.innerHTML = item.layanan.map((l) => "<li>" + amankanHtmlLayanan(l) + "</li>").join("");
     if (elProsedur) elProsedur.innerHTML = item.prosedur.map((p) => "<li>" + amankanHtmlLayanan(p) + "</li>").join("");
     if (elDaftar) elDaftar.href = "pendaftaran.html?poli=" + encodeURIComponent(item.kodePoli);
+    if (elAntrean) elAntrean.dataset.cekAntrean = item.kodePoli;
 
     if (typeof bootstrap !== "undefined") {
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
@@ -699,10 +701,22 @@ if (wadahLayanan) {
   }
 
   wadahLayanan.addEventListener("click", function (e) {
+    const tombolAntrean = e.target.closest("[data-cek-antrean]");
+    if (tombolAntrean && tombolAntrean.getAttribute("href") === "#") {
+      e.preventDefault();
+      return;
+    }
     const tombol = e.target.closest("[data-detail-lokasi]");
     if (!tombol) return;
     bukaModalDetailLayanan(tombol.dataset.detailLokasi);
   });
+
+  const tombolAntreanModal = document.getElementById("detailTautanAntrean");
+  if (tombolAntreanModal) {
+    tombolAntreanModal.addEventListener("click", function (e) {
+      if (this.getAttribute("href") === "#") e.preventDefault();
+    });
+  }
 }
 // ===== Akhir Halaman: Layanan =====
 
