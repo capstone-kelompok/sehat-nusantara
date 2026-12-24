@@ -1,4 +1,4 @@
-# Sehat Nusantara — Web Klinik Pratama / SIMRS (Simulasi SATUSEHAT)
+# Sehat Nusantara — Web Klinik Pratama / SIMRS
 
 Aplikasi web **Klinik Pratama Sehat Nusantara** (Kota Kediri) berbasis frontend statis sebagai prototipe Sistem Informasi Manajemen Rumah Sakit/Klinik (SIMRS) dengan standar interoperabilitas **SATUSEHAT (HL7 FHIR R4)**.
 
@@ -20,10 +20,10 @@ Aplikasi web **Klinik Pratama Sehat Nusantara** (Kota Kediri) berbasis frontend 
 | No | PIC | GitHub | File Tanggung Jawab | Fokus Fitur & Resource FHIR | Branch |
 | :-: | :--- | :--- | :--- | :--- | :--- |
 | 1 | Rizky | `@mochamadrizkyalfauzi-ops` | `index.html` | Home / Beranda & navigasi global | `feat/home` |
-| 2 | Divia | — | `layanan.html` | Layanan Klinik & `Location` | `feat/layanan` |
-| 3 | Afif | — | `dokter.html` | Dokter, `Practitioner` & jadwal praktik | `feat/dokter` |
+| 2 | Divia | `@civiliath` | `layanan.html` | Layanan Klinik & `Location` | `feat/layanan` |
+| 3 | Afif | `@adiwangsae` | `dokter.html` | Dokter, `Practitioner` & jadwal praktik | `feat/dokter` |
 | 4 | Raffi | `@RaffiRamadhan02` | `pendaftaran.html` | Pendaftaran, `Patient`, validasi NIK 16 digit & IHS Number | `feat/pendaftaran` |
-| 5 | Beta | — | `antrean.html` | Halaman tambahan Antrean poli, `Encounter` & preview JSON FHIR SATUSEHAT | `feat/antrean-satusehat` |
+| 5 | Beta | `@bees55` | `antrean.html` | Halaman antrean poli & monitoring status kunjungan pasien (Encounter) | `feat/antrean` |
 
 ---
 

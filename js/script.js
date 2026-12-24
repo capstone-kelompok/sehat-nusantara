@@ -484,6 +484,706 @@ if (formDaftar) {
   $("modalRingkasan").addEventListener("hidden.bs.modal", resetFormulir);
 }
 
+// ===== Halaman: Layanan (PIC: Divia) =====
+const wadahLayanan = document.getElementById("daftarLayanan");
+if (wadahLayanan) {
+  const dataUnitLayanan = [
+    {
+      anchorId: "poli-umum",
+      id: "loc-poli-umum-001",
+      kodeUnit: "POLI-UMUM-01",
+      kodePoli: "UMUM",
+      nama: "Poliklinik Umum",
+      ikon: "bi-heart-pulse",
+      kategori: "Kuratif Dasar",
+      deskripsi: "Pemeriksaan keluhan kesehatan sehari-hari untuk semua usia.",
+      lokasiRingkas: "Gedung Utama, Lantai 1 — Ruang 101",
+      jamRingkas: "Senin - Sabtu, 08.00 - 18.00 WIB",
+      layanan: [
+        "Pemeriksaan kesehatan umum",
+        "Penanganan demam, batuk, dan flu",
+        "Surat keterangan sehat"
+      ],
+      prosedur: [
+        "Siapkan identitas KTP/NIK 16 digit saat pendaftaran.",
+        "Datang 15 menit sebelum jadwal pemeriksaan.",
+        "Cocok sebagai pintu pertama jika belum yakin memilih poli."
+      ]
+    },
+    {
+      anchorId: "poli-gigi",
+      id: "loc-poli-gigi-002",
+      kodeUnit: "POLI-GIGI-02",
+      kodePoli: "GIGI",
+      nama: "Poliklinik Gigi",
+      ikon: "bi-emoji-smile",
+      kategori: "Gigi & Mulut",
+      deskripsi: "Perawatan kesehatan gigi dan mulut untuk anak hingga dewasa.",
+      lokasiRingkas: "Gedung Utama, Lantai 1 — Ruang 102",
+      jamRingkas: "Senin - Jumat, 09.00 - 18.00 WIB",
+      layanan: [
+        "Pemeriksaan dan pembersihan karang gigi",
+        "Tambal gigi",
+        "Konsultasi gigi anak"
+      ],
+      prosedur: [
+        "Lakukan pendaftaran dengan memilih Poli Gigi.",
+        "Informasikan riwayat alergi obat bila ada.",
+        "Disarankan pemeriksaan gigi rutin setiap 6 bulan."
+      ]
+    },
+    {
+      anchorId: "poli-kia",
+      id: "loc-poli-kia-003",
+      kodeUnit: "POLI-KIA-03",
+      kodePoli: "KIA",
+      nama: "Poliklinik KIA",
+      ikon: "bi-people",
+      kategori: "Ibu & Anak",
+      deskripsi: "Pelayanan kesehatan ibu hamil, ibu menyusui, bayi, dan anak.",
+      lokasiRingkas: "Gedung Utama, Lantai 2 — Ruang 201",
+      jamRingkas: "Senin - Jumat, 08.00 - 14.00 WIB",
+      layanan: [
+        "Pemeriksaan kehamilan",
+        "Imunisasi dasar anak",
+        "Pemantauan tumbuh kembang"
+      ],
+      prosedur: [
+        "Bawa Buku KIA jika sudah memilikinya.",
+        "Catat riwayat imunisasi atau kontrol sebelumnya.",
+        "Pastikan anak dalam kondisi sehat sebelum jadwal imunisasi."
+      ]
+    },
+    {
+      anchorId: "poli-gizi",
+      id: "loc-poli-gizi-004",
+      kodeUnit: "POLI-GIZI-04",
+      kodePoli: "GIZI",
+      nama: "Poliklinik Gizi",
+      ikon: "bi-egg-fried",
+      kategori: "Gizi Klinik",
+      deskripsi: "Konsultasi pola makan dan status gizi sesuai kebutuhan Anda.",
+      lokasiRingkas: "Gedung Utama, Lantai 2 — Ruang 202",
+      jamRingkas: "Senin - Kamis, 09.00 - 13.00 WIB",
+      layanan: [
+        "Konsultasi gizi dan diet",
+        "Penilaian status gizi",
+        "Edukasi gizi anak"
+      ],
+      prosedur: [
+        "Catat makanan yang dikonsumsi 2-3 hari sebelum konsultasi.",
+        "Bawa hasil pemeriksaan laboratorium terbaru jika ada."
+      ]
+    }
+  ];
+
+  const inputCari = document.getElementById("cariLayanan");
+  const selectKategori = document.getElementById("filterKategori");
+  const infoHasil = document.getElementById("infoHasilLayanan");
+  const emptyState = document.getElementById("emptyStateLayanan");
+  const tombolReset = document.getElementById("resetFilterLayanan");
+  const tombolResetEmpty = document.getElementById("resetDariEmpty");
+  const formFilter = document.getElementById("formFilterLayanan");
+  const modalEl = document.getElementById("modalDetailLokasi");
+
+  function amankanHtmlLayanan(teks) {
+    return String(teks)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
+  function buatKartuLayanan(item) {
+    return `
+      <div class="col-md-6">
+        <article class="card" id="${amankanHtmlLayanan(item.anchorId)}">
+          <div class="card-body d-flex flex-column p-4">
+            <div class="d-flex align-items-center gap-3 mb-2">
+              <div class="ikon-poli flex-shrink-0"><i class="bi ${amankanHtmlLayanan(item.ikon)}" aria-hidden="true"></i></div>
+              <div>
+                <h2 class="card-title h4 mb-1">${amankanHtmlLayanan(item.nama)}</h2>
+                <span class="kode-simulasi">${amankanHtmlLayanan(item.kodeUnit)}</span>
+              </div>
+            </div>
+            <div class="mb-2"><span class="badge badge-poli">${amankanHtmlLayanan(item.kategori)}</span></div>
+            <p class="card-text">${amankanHtmlLayanan(item.deskripsi)}</p>
+            <ul class="list-unstyled meta-lokasi mb-3">
+              <li><i class="bi bi-geo-alt" aria-hidden="true"></i><span>${amankanHtmlLayanan(item.lokasiRingkas)}</span></li>
+              <li><i class="bi bi-clock" aria-hidden="true"></i><span>${amankanHtmlLayanan(item.jamRingkas)}</span></li>
+            </ul>
+            <div class="baris-tombol mt-auto">
+              <a href="pendaftaran.html?poli=${encodeURIComponent(item.kodePoli)}" class="btn btn-aksen flex-grow-1">Daftar</a>
+              <button type="button" class="btn btn-garis" data-detail-lokasi="${amankanHtmlLayanan(item.id)}">Detail</button>
+              <a href="#" class="btn btn-antrean w-100" data-cek-antrean="${amankanHtmlLayanan(item.kodePoli)}" title="Tautan halaman antrean akan dihubungkan setelah file antrean tersedia"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
+            </div>
+          </div>
+        </article>
+      </div>`;
+  }
+
+  function terapkanFilterLayanan() {
+    if (!inputCari || !selectKategori || !infoHasil || !emptyState) return;
+    const kata = inputCari.value.trim().toLowerCase();
+    const kategori = selectKategori.value;
+
+    const hasil = dataUnitLayanan.filter((item) => {
+      const cocokKategori = kategori === "SEMUA" || item.kategori === kategori;
+      const gabunganTeks = [
+        item.nama,
+        item.kodeUnit,
+        item.deskripsi,
+        item.kategori,
+        item.lokasiRingkas,
+        item.jamRingkas,
+        item.layanan.join(" ")
+      ].join(" ").toLowerCase();
+      const cocokKata = kata === "" || gabunganTeks.includes(kata);
+      return cocokKategori && cocokKata;
+    });
+
+    infoHasil.textContent = "Menampilkan " + hasil.length + " dari " + dataUnitLayanan.length + " unit layanan.";
+
+    if (hasil.length === 0) {
+      wadahLayanan.innerHTML = "";
+      wadahLayanan.classList.add("d-none");
+      emptyState.classList.remove("d-none");
+    } else {
+      emptyState.classList.add("d-none");
+      wadahLayanan.classList.remove("d-none");
+      wadahLayanan.innerHTML = hasil.map(buatKartuLayanan).join("");
+    }
+  }
+
+  function resetFilterLayanan() {
+    if (!inputCari || !selectKategori) return;
+    inputCari.value = "";
+    selectKategori.value = "SEMUA";
+    terapkanFilterLayanan();
+    inputCari.focus();
+  }
+
+  function bukaModalDetailLayanan(idLokasi) {
+    const item = dataUnitLayanan.find((p) => p.id === idLokasi);
+    if (!item || !modalEl) return;
+
+    const elJudul = document.getElementById("modalDetailLokasiLabel");
+    const elKode = document.getElementById("detailKode");
+    const elDeskripsi = document.getElementById("detailDeskripsi");
+    const elJenis = document.getElementById("detailJenisLayanan");
+    const elProsedur = document.getElementById("detailProsedur");
+    const elDaftar = document.getElementById("detailTautanDaftar");
+    const elAntrean = document.getElementById("detailTautanAntrean");
+
+    if (elJudul) elJudul.textContent = item.nama;
+    if (elKode) elKode.textContent = item.kodeUnit;
+    if (elDeskripsi) elDeskripsi.textContent = item.deskripsi;
+    if (elJenis) elJenis.innerHTML = item.layanan.map((l) => "<li>" + amankanHtmlLayanan(l) + "</li>").join("");
+    if (elProsedur) elProsedur.innerHTML = item.prosedur.map((p) => "<li>" + amankanHtmlLayanan(p) + "</li>").join("");
+    if (elDaftar) elDaftar.href = "pendaftaran.html?poli=" + encodeURIComponent(item.kodePoli);
+    if (elAntrean) elAntrean.dataset.cekAntrean = item.kodePoli;
+
+    if (typeof bootstrap !== "undefined") {
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+  }
+
+  if (inputCari) inputCari.addEventListener("input", terapkanFilterLayanan);
+  if (selectKategori) selectKategori.addEventListener("change", terapkanFilterLayanan);
+  if (tombolReset) tombolReset.addEventListener("click", resetFilterLayanan);
+  if (tombolResetEmpty) tombolResetEmpty.addEventListener("click", resetFilterLayanan);
+
+  if (formFilter) {
+    formFilter.addEventListener("submit", function (e) {
+      e.preventDefault();
+      terapkanFilterLayanan();
+    });
+  }
+
+  wadahLayanan.addEventListener("click", function (e) {
+    const tombolAntrean = e.target.closest("[data-cek-antrean]");
+    if (tombolAntrean && tombolAntrean.getAttribute("href") === "#") {
+      e.preventDefault();
+      return;
+    }
+    const tombol = e.target.closest("[data-detail-lokasi]");
+    if (!tombol) return;
+    bukaModalDetailLayanan(tombol.dataset.detailLokasi);
+  });
+
+  const tombolAntreanModal = document.getElementById("detailTautanAntrean");
+  if (tombolAntreanModal) {
+    tombolAntreanModal.addEventListener("click", function (e) {
+      if (this.getAttribute("href") === "#") e.preventDefault();
+    });
+  }
+}
+// ===== Akhir Halaman: Layanan =====
+
+// ===== Halaman: Dokter / Direktori Tenaga Medis (PIC: Afif) =====
+(function () {
+  const wadahDirektori = document.getElementById("direktoriTenagaMedis");
+  if (!wadahDirektori) return;
+
+  const inputCari = document.getElementById("cariTenagaMedis");
+  const selectPoli = document.getElementById("filterPoli");
+  const selectStatus = document.getElementById("filterStatus");
+  const tombolReset = document.getElementById("resetFilter");
+  const infoHasil = document.getElementById("infoJumlahHasil");
+
+  const elStatTotal = document.getElementById("statTotalTenaga");
+  const elStatAktif = document.getElementById("statTenagaAktif");
+  const elStatPoli = document.getElementById("statTotalPoli");
+  const elStatJadwal = document.getElementById("statTotalJadwal");
+
+  const modalEl = document.getElementById("modalDetailTenagaMedis");
+  const judulModalEl = document.getElementById("judulModalDetail");
+  const subjudulModalEl = document.getElementById("subjudulModalDetail");
+  const tbodyIdentitas = document.getElementById("detailIdentitas");
+  const tbodyProfesional = document.getElementById("detailProfesional");
+  const tbodyPenempatan = document.getElementById("detailPenempatan");
+  const tbodyJadwal = document.getElementById("detailJadwal");
+  const btnDaftarModal = document.getElementById("btnDaftarDariModal");
+
+  const ORGANISASI_KLINIK = "Klinik Pratama Sehat Nusantara";
+  const PLACEHOLDER_KOSONG = "Belum tersedia";
+
+  // Metadata tambahan dummy per ID tenaga medis (tidak mengubah struktur daftarDokter global)
+  const profilTambahanMap = {
+    1: {
+      profesi: "Dokter Umum",
+      gelar: "dr.",
+      prefix: ["dr."],
+      namaTanpaGelar: "Andi Prasetyo",
+      gender: "male",
+      tanggalLahir: "14-05-1988",
+      nik: "9901011405880001",
+      ihsNumber: "IHS-NKS-0001",
+      kualifikasi: "Dokter Umum (dr.)",
+      kualifikasiPendidikan: "Profesi Dokter, Universitas Airlangga (2013)",
+      active: true,
+      unitLokasi: "Ruang Poli Umum 1"
+    },
+    2: {
+      profesi: "Dokter Umum",
+      gelar: "dr.",
+      prefix: ["dr."],
+      namaTanpaGelar: "Siti Rahmawati",
+      gender: "female",
+      tanggalLahir: "22-11-1990",
+      nik: "9901012211900002",
+      ihsNumber: "IHS-NKS-0002",
+      kualifikasi: "Dokter Umum (dr.)",
+      kualifikasiPendidikan: "Profesi Dokter, Universitas Brawijaya (2015)",
+      active: true,
+      unitLokasi: "Ruang Poli Umum 2"
+    },
+    3: {
+      profesi: "Dokter Gigi",
+      gelar: "drg.",
+      prefix: ["drg."],
+      namaTanpaGelar: "Budi Santoso",
+      gender: "male",
+      tanggalLahir: "08-03-1985",
+      nik: "9901010803850003",
+      ihsNumber: "IHS-NKS-0003",
+      kualifikasi: "Dokter Gigi (drg.)",
+      kualifikasiPendidikan: "Profesi Dokter Gigi, Universitas Gadjah Mada (2010)",
+      active: true,
+      unitLokasi: "Ruang Poli Gigi 1"
+    },
+    4: {
+      profesi: "Dokter Gigi",
+      gelar: "drg.",
+      prefix: ["drg."],
+      namaTanpaGelar: "Maya Anggraini",
+      gender: "female",
+      tanggalLahir: "19-07-1992",
+      nik: "9901011907920004",
+      ihsNumber: "IHS-NKS-0004",
+      kualifikasi: "Dokter Gigi (drg.)",
+      kualifikasiPendidikan: "Profesi Dokter Gigi, Universitas Padjadjaran (2017)",
+      active: true,
+      unitLokasi: "Ruang Poli Gigi 2"
+    },
+    5: {
+      profesi: "Dokter Umum",
+      gelar: "dr.",
+      prefix: ["dr."],
+      namaTanpaGelar: "Rina Wulandari",
+      gender: "female",
+      tanggalLahir: "03-09-1987",
+      nik: "9901010309870005",
+      ihsNumber: "IHS-NKS-0005",
+      kualifikasi: "Dokter Umum (dr.)",
+      kualifikasiPendidikan: "Profesi Dokter, Universitas Diponegoro (2012)",
+      active: true,
+      unitLokasi: "Ruang Poli KIA 1"
+    },
+    6: {
+      profesi: "Dokter Umum",
+      gelar: "dr.",
+      prefix: ["dr."],
+      namaTanpaGelar: "Hendra Kusuma",
+      gender: "male",
+      tanggalLahir: "27-01-1984",
+      nik: "9901012701840006",
+      ihsNumber: "IHS-NKS-0006",
+      kualifikasi: "Dokter Umum (dr.)",
+      kualifikasiPendidikan: "Profesi Dokter, Universitas Sebelas Maret (2009)",
+      active: true,
+      unitLokasi: "Ruang Poli KIA 2"
+    },
+    7: {
+      profesi: "Ahli Gizi (Nutrisionis)",
+      gelar: "S.Gz",
+      suffix: ["S.Gz"],
+      namaTanpaGelar: "Dewi Lestari",
+      gender: "female",
+      tanggalLahir: "11-06-1994",
+      nik: "9901011106940007",
+      ihsNumber: "IHS-NKS-0007",
+      kualifikasi: "Ahli Gizi / Nutrisionis (S.Gz)",
+      kualifikasiPendidikan: "Sarjana Gizi (S.Gz), Institut Pertanian Bogor (2016)",
+      active: true,
+      unitLokasi: "Ruang Konsultasi Gizi"
+    },
+    8: {
+      profesi: "Ahli Gizi (Nutrisionis)",
+      gelar: "S.Gz",
+      suffix: ["S.Gz"],
+      namaTanpaGelar: "Fajar Nugroho",
+      gender: "male",
+      tanggalLahir: "29-10-1993",
+      nik: "9901012910930008",
+      ihsNumber: "IHS-NKS-0008",
+      kualifikasi: "Ahli Gizi / Nutrisionis (S.Gz)",
+      kualifikasiPendidikan: "Sarjana Gizi (S.Gz), Universitas Negeri Malang (2016)",
+      active: true,
+      unitLokasi: "Ruang Konsultasi Gizi"
+    }
+  };
+
+  function gabungProfilTenaga(d) {
+    const ekstra = profilTambahanMap[d.id] || {};
+    return {
+      id: d.id,
+      nama: d.nama || PLACEHOLDER_KOSONG,
+      profesi: ekstra.profesi || "Tenaga Kesehatan",
+      kualifikasi: ekstra.kualifikasi || PLACEHOLDER_KOSONG,
+      kualifikasiPendidikan: ekstra.kualifikasiPendidikan || PLACEHOLDER_KOSONG,
+      gelar: ekstra.gelar || "-",
+      gender: ekstra.gender || "",
+      tanggalLahir: ekstra.tanggalLahir || PLACEHOLDER_KOSONG,
+      nik: ekstra.nik || PLACEHOLDER_KOSONG,
+      ihsNumber: ekstra.ihsNumber || PLACEHOLDER_KOSONG,
+      active: typeof ekstra.active === "boolean" ? ekstra.active : true,
+      poli: d.poli || "",
+      spesialisasi: d.spesialisasi || PLACEHOLDER_KOSONG,
+      unitLokasi: ekstra.unitLokasi || "",
+      hari: Array.isArray(d.hari) ? d.hari : [],
+      jam: d.jam || "",
+      maxQuota: typeof d.maxQuota === "number" ? d.maxQuota : 0,
+      currentPatients: typeof d.currentPatients === "number" ? d.currentPatients : 0
+    };
+  }
+
+  const dataTenagaMedis = daftarDokter.map(gabungProfilTenaga);
+
+  function buatInisial(nama) {
+    const bersih = nama.replace(/^(drg\.|dr\.)\s*/i, "").replace(/,\s*.*$/, "").trim();
+    const kata = bersih.split(/\s+/).filter(Boolean);
+    if (kata.length === 0) return "TM";
+    if (kata.length === 1) return kata[0].slice(0, 2).toUpperCase();
+    return (kata[0][0] + kata[kata.length - 1][0]).toUpperCase();
+  }
+
+  function formatGenderIndonesia(gender) {
+    if (gender === "male") return "Laki-laki";
+    if (gender === "female") return "Perempuan";
+    return PLACEHOLDER_KOSONG;
+  }
+
+  function parseRentangJam(jamTeks) {
+    const cocok = String(jamTeks || "").match(/(\d{2})[.:](\d{2})\s*-\s*(\d{2})[.:](\d{2})/);
+    if (!cocok) return null;
+    return {
+      mulaiLabel: cocok[1] + "." + cocok[2] + " WIB",
+      selesaiLabel: cocok[3] + "." + cocok[4] + " WIB"
+    };
+  }
+
+  function perbaruiRingkasan() {
+    const total = dataTenagaMedis.length;
+    const aktif = dataTenagaMedis.filter((t) => t.active).length;
+    const totalJadwal = dataTenagaMedis.reduce((acc, t) => acc + t.hari.length, 0);
+
+    if (elStatTotal) elStatTotal.textContent = String(total);
+    if (elStatAktif) elStatAktif.textContent = String(aktif);
+    if (elStatPoli) elStatPoli.textContent = String(daftarPoli.length);
+    if (elStatJadwal) elStatJadwal.textContent = String(totalJadwal);
+  }
+
+  function buatElemen(tag, className, teks) {
+    const el = document.createElement(tag);
+    if (className) el.className = className;
+    if (teks !== undefined) el.textContent = teks;
+    return el;
+  }
+
+  function buatKartuTenagaMedis(t) {
+    const col = buatElemen("div", "col-md-6 col-lg-4");
+    const card = buatElemen("article", "card kartu-tenaga-medis h-100");
+    const body = buatElemen("div", "card-body d-flex flex-column");
+
+    // Header kartu: avatar inisial + nama + badge poli & status
+    const header = buatElemen("div", "d-flex align-items-start gap-3 mb-3");
+    const avatar = buatElemen("div", "avatar-inisial", buatInisial(t.nama));
+    avatar.setAttribute("aria-hidden", "true");
+
+    const infoUtama = buatElemen("div", "flex-grow-1 min-w-0");
+    const judul = buatElemen("h2", "card-title h5 mb-1", t.nama);
+    const profesiEl = buatElemen("p", "small text-body-secondary mb-2", t.profesi);
+
+    const barisBadge = buatElemen("div", "d-flex flex-wrap gap-1");
+    const badgePoli = buatElemen("span", "badge badge-poli", ambilNamaPoli(t.poli) || t.poli);
+    const badgeStatus = buatElemen("span", t.active ? "badge badge-status-aktif" : "badge badge-status-nonaktif");
+    const ikonStatus = buatElemen("i", t.active ? "bi bi-check-circle-fill me-1" : "bi bi-x-circle-fill me-1");
+    ikonStatus.setAttribute("aria-hidden", "true");
+    badgeStatus.appendChild(ikonStatus);
+    badgeStatus.appendChild(document.createTextNode(t.active ? "Aktif" : "Tidak aktif"));
+
+    barisBadge.appendChild(badgePoli);
+    barisBadge.appendChild(badgeStatus);
+    infoUtama.appendChild(judul);
+    infoUtama.appendChild(profesiEl);
+    infoUtama.appendChild(barisBadge);
+
+    header.appendChild(avatar);
+    header.appendChild(infoUtama);
+
+    // Spesialisasi
+    const spesEl = buatElemen("p", "card-text bidang-dokter mb-2");
+    const spesLabel = buatElemen("strong", "", "Spesialisasi: ");
+    spesEl.appendChild(spesLabel);
+    spesEl.appendChild(document.createTextNode(t.spesialisasi));
+
+    // Ringkasan jadwal & kuota
+    const jadwalBox = buatElemen("div", "info-jadwal-kartu mb-3");
+    const barisHari = buatElemen("div", "mb-1");
+    const ikonCal = buatElemen("i", "bi bi-calendar3 me-1");
+    ikonCal.setAttribute("aria-hidden", "true");
+    barisHari.appendChild(ikonCal);
+    barisHari.appendChild(document.createTextNode(t.hari.length > 0 ? t.hari.join(", ") : PLACEHOLDER_KOSONG));
+
+    const barisJam = buatElemen("div", "d-flex justify-content-between flex-wrap gap-1");
+    const spanJam = buatElemen("span", "");
+    const ikonJam = buatElemen("i", "bi bi-clock me-1");
+    ikonJam.setAttribute("aria-hidden", "true");
+    spanJam.appendChild(ikonJam);
+    spanJam.appendChild(document.createTextNode(t.jam ? t.jam + " WIB" : PLACEHOLDER_KOSONG));
+
+    const sisa = Math.max(0, t.maxQuota - t.currentPatients);
+    const spanKuota = buatElemen("span", "fw-semibold", "Kuota: " + sisa + "/" + t.maxQuota);
+
+    barisJam.appendChild(spanJam);
+    barisJam.appendChild(spanKuota);
+    jadwalBox.appendChild(barisHari);
+    jadwalBox.appendChild(barisJam);
+
+    // Tombol aksi
+    const aksiBox = buatElemen("div", "d-grid gap-2 mt-auto");
+    const btnDetail = buatElemen("button", "btn btn-garis btn-sm");
+    btnDetail.type = "button";
+    btnDetail.dataset.detailId = String(t.id);
+    const ikonDetail = buatElemen("i", "bi bi-person-vcard me-1");
+    ikonDetail.setAttribute("aria-hidden", "true");
+    btnDetail.appendChild(ikonDetail);
+    btnDetail.appendChild(document.createTextNode("Lihat Profil"));
+
+    const linkDaftar = buatElemen("a", "btn btn-aksen btn-sm");
+    linkDaftar.href = "pendaftaran.html?poli=" + encodeURIComponent(t.poli);
+    const ikonDaftar = buatElemen("i", "bi bi-calendar-plus me-1");
+    ikonDaftar.setAttribute("aria-hidden", "true");
+    linkDaftar.appendChild(ikonDaftar);
+    linkDaftar.appendChild(document.createTextNode("Daftar Poliklinik"));
+
+    aksiBox.appendChild(btnDetail);
+    aksiBox.appendChild(linkDaftar);
+
+    body.appendChild(header);
+    body.appendChild(spesEl);
+    body.appendChild(jadwalBox);
+    body.appendChild(aksiBox);
+    card.appendChild(body);
+    col.appendChild(card);
+    return col;
+  }
+
+  function renderEmptyState() {
+    const col = buatElemen("div", "col-12");
+    const box = buatElemen("div", "empty-state-direktori");
+    const ikon = buatElemen("i", "bi bi-search d-block mb-2");
+    ikon.setAttribute("aria-hidden", "true");
+    const judul = buatElemen("h2", "h5 mb-1", "Tenaga medis tidak ditemukan");
+    const ket = buatElemen("p", "text-body-secondary mb-3", "Tidak ada data yang cocok dengan kata kunci atau filter yang dipilih.");
+    const btn = buatElemen("button", "btn btn-garis btn-sm", "Reset semua filter");
+    btn.type = "button";
+    btn.addEventListener("click", resetSemuaFilter);
+
+    box.appendChild(ikon);
+    box.appendChild(judul);
+    box.appendChild(ket);
+    box.appendChild(btn);
+    col.appendChild(box);
+    wadahDirektori.appendChild(col);
+  }
+
+  function renderDaftar(daftar) {
+    wadahDirektori.textContent = "";
+    if (infoHasil) {
+      infoHasil.textContent = "Menampilkan " + daftar.length + " dari " + dataTenagaMedis.length + " tenaga medis.";
+    }
+    if (daftar.length === 0) {
+      renderEmptyState();
+      return;
+    }
+    const frag = document.createDocumentFragment();
+    for (const t of daftar) {
+      frag.appendChild(buatKartuTenagaMedis(t));
+    }
+    wadahDirektori.appendChild(frag);
+  }
+
+  function terapkanFilter() {
+    const kata = inputCari ? inputCari.value.trim().toLowerCase() : "";
+    const poli = selectPoli ? selectPoli.value : "SEMUA";
+    const status = selectStatus ? selectStatus.value : "SEMUA";
+
+    const hasil = dataTenagaMedis.filter((t) => {
+      if (poli !== "SEMUA" && t.poli !== poli) return false;
+      if (status === "AKTIF" && !t.active) return false;
+      if (status === "TIDAK_AKTIF" && t.active) return false;
+      if (kata !== "") {
+        const teksCari = (t.nama + " " + t.profesi + " " + t.spesialisasi + " " + ambilNamaPoli(t.poli)).toLowerCase();
+        if (!teksCari.includes(kata)) return false;
+      }
+      return true;
+    });
+
+    renderDaftar(hasil);
+  }
+
+  function resetSemuaFilter() {
+    if (inputCari) inputCari.value = "";
+    if (selectPoli) selectPoli.value = "SEMUA";
+    if (selectStatus) selectStatus.value = "SEMUA";
+    terapkanFilter();
+  }
+
+  function isiBarisTabel(tbody, barisData) {
+    tbody.textContent = "";
+    for (const [label, nilai] of barisData) {
+      const tr = document.createElement("tr");
+      const th = buatElemen("th", "", label);
+      th.scope = "row";
+      const td = buatElemen("td", "", nilai);
+      tr.appendChild(th);
+      tr.appendChild(td);
+      tbody.appendChild(tr);
+    }
+  }
+
+  function bukaModalDetail(idTenaga) {
+    const t = dataTenagaMedis.find((item) => item.id === Number(idTenaga));
+    if (!t || !modalEl) return;
+
+    if (judulModalEl) judulModalEl.textContent = t.nama;
+    if (subjudulModalEl) subjudulModalEl.textContent = t.profesi + ", " + (ambilNamaPoli(t.poli) || t.poli);
+
+    // A. Identitas
+    isiBarisTabel(tbodyIdentitas, [
+      ["Nama lengkap", t.nama],
+      ["ID internal", String(t.id)],
+      ["Jenis kelamin", formatGenderIndonesia(t.gender)],
+      ["Tanggal lahir", t.tanggalLahir],
+      ["NIK", t.nik],
+      ["IHS Number", t.ihsNumber]
+    ]);
+
+    // B. Kualifikasi
+    isiBarisTabel(tbodyProfesional, [
+      ["Profesi", t.profesi],
+      ["Spesialisasi", t.spesialisasi],
+      ["Kualifikasi", t.kualifikasi],
+      ["Gelar", t.gelar],
+      ["Status praktik", t.active ? "Aktif" : "Tidak aktif"]
+    ]);
+
+    // C. Kualifikasi Pendidikan & Penempatan
+    isiBarisTabel(tbodyPenempatan, [
+      ["Kualifikasi pendidikan", t.kualifikasiPendidikan],
+      ["Poliklinik", (ambilNamaPoli(t.poli) || t.poli) + " (" + t.poli + ")"],
+      ["Organisasi", ORGANISASI_KLINIK],
+      ["Lokasi / Unit pelayanan", t.unitLokasi || PLACEHOLDER_KOSONG]
+    ]);
+
+    // D. Jadwal Praktik
+    tbodyJadwal.textContent = "";
+    const jamInfo = parseRentangJam(t.jam);
+    const sisa = Math.max(0, t.maxQuota - t.currentPatients);
+    if (t.hari.length === 0) {
+      const tr = document.createElement("tr");
+      const td = buatElemen("td", "text-center", PLACEHOLDER_KOSONG);
+      td.colSpan = 4;
+      tr.appendChild(td);
+      tbodyJadwal.appendChild(tr);
+    } else {
+      for (const hari of t.hari) {
+        const tr = document.createElement("tr");
+        tr.appendChild(buatElemen("td", "", hari));
+        tr.appendChild(buatElemen("td", "", jamInfo ? jamInfo.mulaiLabel : PLACEHOLDER_KOSONG));
+        tr.appendChild(buatElemen("td", "", jamInfo ? jamInfo.selesaiLabel : PLACEHOLDER_KOSONG));
+        tr.appendChild(buatElemen("td", "", sisa + " / " + t.maxQuota + " pasien"));
+        tbodyJadwal.appendChild(tr);
+      }
+    }
+
+    if (btnDaftarModal) {
+      btnDaftarModal.href = "pendaftaran.html?poli=" + encodeURIComponent(t.poli);
+    }
+
+    if (typeof bootstrap !== "undefined") {
+      bootstrap.Modal.getOrCreateInstance(modalEl).show();
+    }
+  }
+
+  // Inisialisasi filter & parameter URL (?poli=GIGI)
+  isiPilihanPoli("filterPoli", true);
+  const paramPoli = new URLSearchParams(window.location.search).get("poli");
+  if (paramPoli && selectPoli) {
+    const kodeNormal = paramPoli.trim().toUpperCase();
+    if (ambilNamaPoli(kodeNormal) !== "") {
+      selectPoli.value = kodeNormal;
+    }
+  }
+
+  perbaruiRingkasan();
+  terapkanFilter();
+
+  if (inputCari) inputCari.addEventListener("input", terapkanFilter);
+  if (selectPoli) selectPoli.addEventListener("change", terapkanFilter);
+  if (selectStatus) selectStatus.addEventListener("change", terapkanFilter);
+  if (tombolReset) tombolReset.addEventListener("click", resetSemuaFilter);
+
+  wadahDirektori.addEventListener("click", function (e) {
+    const btn = e.target.closest("[data-detail-id]");
+    if (!btn) return;
+    bukaModalDetail(btn.dataset.detailId);
+  });
+})();
+// ===== Akhir Halaman: Dokter / Direktori Tenaga Medis =====
+
 // ===== Halaman: Antrean (PIC: Beta) =====
 const KUNCI_ANTREAN_KLINIK = "antreanKlinik";
 

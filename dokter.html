@@ -6,8 +6,8 @@
   <script>/* Pasang tema tersimpan (atau preferensi sistem) sebelum halaman digambar, agar tidak berkedip. */
     try{var t=localStorage.getItem("tema");if(!t&&window.matchMedia("(prefers-color-scheme: dark)").matches)t="dark";if(t==="dark"||t==="light")document.documentElement.setAttribute("data-bs-theme",t)}catch(e){}
   </script>
-  <title>Dokter | Klinik Pratama Sehat Nusantara</title>
-  <meta name="description" content="Jadwal praktik dokter Klinik Pratama Sehat Nusantara, dapat disaring berdasarkan poliklinik.">
+  <title>Direktori Tenaga Medis | Klinik Pratama Sehat Nusantara</title>
+  <meta name="description" content="Direktori tenaga medis, jadwal praktik poliklinik, dan informasi profil tenaga kesehatan Klinik Pratama Sehat Nusantara.">
   <link rel="icon" href="img/logo.svg" type="image/svg+xml">
   <meta property="og:type" content="website">
   <meta property="og:locale" content="id_ID">
@@ -47,14 +47,161 @@
 </header>
 <main id="konten-utama" tabindex="-1">
 <section class="bagian"><div class="container">
-  <h1>Dokter dan jadwal praktik</h1>
-  <p class="col-lg-8 px-0">Pilih poliklinik untuk menyaring dokter, lalu tekan tombol untuk melihat hari dan jam praktik.</p>
-  <div class="row mb-4"><div class="col-md-5 col-lg-4">
-    <label for="filterPoli" class="form-label">Tampilkan dokter dari</label>
-    <select id="filterPoli" class="form-select"></select>
-  </div></div>
-  <div class="row g-3" id="daftarDokter" aria-live="polite"></div>
+  <h1 class="mb-2">Direktori Tenaga Medis</h1>
+  <p class="col-lg-9 px-0 mb-4">Temukan tenaga kesehatan berdasarkan poliklinik dan lihat informasi serta jadwal praktik yang tersedia.</p>
+
+  <!-- Ringkasan Data (dihitung dinamis oleh JS) -->
+  <div class="row g-3 mb-4" aria-label="Ringkasan data tenaga medis">
+    <div class="col-6 col-lg-3">
+      <div class="card kartu-ringkasan">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="label-ringkasan">Total Tenaga Medis</span>
+            <i class="bi bi-people-fill ikon-ringkasan" aria-hidden="true"></i>
+          </div>
+          <p class="angka-ringkasan mb-0" id="statTotalTenaga">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card kartu-ringkasan">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="label-ringkasan">Status Aktif</span>
+            <i class="bi bi-person-check-fill ikon-ringkasan" aria-hidden="true"></i>
+          </div>
+          <p class="angka-ringkasan mb-0" id="statTenagaAktif">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card kartu-ringkasan">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="label-ringkasan">Poliklinik</span>
+            <i class="bi bi-hospital-fill ikon-ringkasan" aria-hidden="true"></i>
+          </div>
+          <p class="angka-ringkasan mb-0" id="statTotalPoli">0</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="card kartu-ringkasan">
+        <div class="card-body">
+          <div class="d-flex align-items-center justify-content-between mb-1">
+            <span class="label-ringkasan">Sesi Jadwal/Minggu</span>
+            <i class="bi bi-calendar2-week-fill ikon-ringkasan" aria-hidden="true"></i>
+          </div>
+          <p class="angka-ringkasan mb-0" id="statTotalJadwal">0</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Pencarian dan Filter -->
+  <div class="panel-filter mb-4">
+    <div class="row g-3 align-items-end">
+      <div class="col-12 col-md-5 col-lg-4">
+        <label for="cariTenagaMedis" class="form-label">Cari nama atau spesialisasi</label>
+        <div class="input-group">
+          <span class="input-group-text" aria-hidden="true"><i class="bi bi-search"></i></span>
+          <input type="search" id="cariTenagaMedis" class="form-control" placeholder="Contoh: Andi, Gigi, Gizi...">
+        </div>
+      </div>
+      <div class="col-12 col-sm-6 col-md-4 col-lg-3">
+        <label for="filterPoli" class="form-label">Poliklinik</label>
+        <select id="filterPoli" class="form-select"></select>
+      </div>
+      <div class="col-12 col-sm-6 col-md-3 col-lg">
+        <label for="filterStatus" class="form-label">Status praktik</label>
+        <select id="filterStatus" class="form-select">
+          <option value="SEMUA">Semua status</option>
+          <option value="AKTIF">Aktif</option>
+          <option value="TIDAK_AKTIF">Tidak aktif</option>
+        </select>
+      </div>
+      <div class="col-12 col-lg-auto">
+        <button type="button" id="resetFilter" class="btn btn-garis btn-reset-filter">
+          <i class="bi bi-arrow-counterclockwise" aria-hidden="true"></i> Reset
+        </button>
+      </div>
+    </div>
+    <p class="mb-0 mt-3 small text-body-secondary" id="infoJumlahHasil" aria-live="polite"></p>
+  </div>
+
+  <!-- Daftar Tenaga Medis -->
+  <div class="row g-3" id="direktoriTenagaMedis" aria-live="polite"></div>
 </div></section>
+
+<!-- Modal Detail Tenaga Medis -->
+<div class="modal fade" id="modalDetailTenagaMedis" tabindex="-1" aria-labelledby="judulModalDetail" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-centered modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <div>
+          <h2 class="modal-title h4 mb-0" id="judulModalDetail">Detail Tenaga Medis</h2>
+          <span class="small text-body-secondary" id="subjudulModalDetail">Profil &amp; Jadwal Praktik Tenaga Kesehatan</span>
+        </div>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
+      </div>
+      <div class="modal-body" id="isiModalDetail">
+        <!-- A. Identitas -->
+        <section class="kelompok-detail mb-4" aria-labelledby="judulBagianIdentitas">
+          <h3 class="h6 text-uppercase fw-bold mb-3" id="judulBagianIdentitas">A. Identitas</h3>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0 tabel-detail">
+              <tbody id="detailIdentitas"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- B. Informasi Profesional -->
+        <section class="kelompok-detail mb-4" aria-labelledby="judulBagianProfesional">
+          <h3 class="h6 text-uppercase fw-bold mb-3" id="judulBagianProfesional">B. Kualifikasi</h3>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0 tabel-detail">
+              <tbody id="detailProfesional"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- C. Penempatan -->
+        <section class="kelompok-detail mb-4" aria-labelledby="judulBagianPenempatan">
+          <h3 class="h6 text-uppercase fw-bold mb-3" id="judulBagianPenempatan">C. Kualifikasi Pendidikan &amp; Penempatan</h3>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0 tabel-detail">
+              <tbody id="detailPenempatan"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <!-- D. Jadwal Praktik -->
+        <section class="kelompok-detail mb-0" aria-labelledby="judulBagianJadwal">
+          <h3 class="h6 text-uppercase fw-bold mb-3" id="judulBagianJadwal">D. Jadwal Praktik</h3>
+          <div class="table-responsive">
+            <table class="table table-sm mb-0 tabel-detail tabel-jadwal-detail">
+              <thead>
+                <tr>
+                  <th scope="col">Hari</th>
+                  <th scope="col">Jam Mulai</th>
+                  <th scope="col">Jam Selesai</th>
+                  <th scope="col">Kuota Pasien</th>
+                </tr>
+              </thead>
+              <tbody id="detailJadwal"></tbody>
+            </table>
+          </div>
+        </section>
+      </div>
+      <div class="modal-footer">
+        <a href="pendaftaran.html" class="btn btn-aksen" id="btnDaftarDariModal">
+          <i class="bi bi-calendar-plus" aria-hidden="true"></i> Daftar ke Poliklinik Ini
+        </a>
+        <button type="button" class="btn btn-garis" data-bs-dismiss="modal">Tutup</button>
+      </div>
+    </div>
+  </div>
+</div>
 </main>
 <footer id="footer-situs">
   <div class="container">
