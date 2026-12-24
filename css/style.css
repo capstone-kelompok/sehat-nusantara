@@ -118,6 +118,26 @@ img,svg{max-width:100%}
 .skip-link:focus{position:fixed;top:.5rem;left:.5rem;z-index:2000;padding:.5rem 1rem;border-radius:.5rem;background:var(--utama);color:var(--on-utama)!important;font-weight:600}
 #konten-utama:focus{outline:none}
 
+/* ===== Halaman: Layanan (PIC: Divia) ===== */
+.toolbar-layanan{background:var(--permukaan);border:1px solid var(--garis);border-radius:.9rem}
+.meta-lokasi{border-top:1px dashed var(--garis-putus);padding-top:.75rem;font-size:.92rem}
+.meta-lokasi li{display:flex;align-items:flex-start;gap:.5rem;margin-bottom:.35rem}
+.meta-lokasi li:last-child{margin-bottom:0}
+.meta-lokasi .bi{color:var(--utama);flex:0 0 1.1rem;margin-top:.1rem}
+.kode-simulasi{font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,monospace;font-size:.8rem;background:var(--sekunder);color:var(--judul);border:1px solid var(--garis);border-radius:.4rem;padding:.15rem .45rem}
+.json-fhir-preview{background:#f8fafc;color:#0f172a;border:1px solid var(--garis);border-radius:.65rem;padding:1rem;font-size:.82rem;line-height:1.5;max-height:320px;overflow:auto;white-space:pre}
+[data-bs-theme="dark"] .json-fhir-preview{background:#091312;color:#d6f5f1;border-color:#2C4744}
+.empty-state-layanan{background:var(--permukaan);border:1px dashed var(--garis-putus);border-radius:.9rem}
+#formFilterLayanan .btn-reset-layanan{--bs-btn-padding-y:.375rem;--bs-btn-padding-x:1.25rem;--bs-btn-font-size:1rem;--bs-btn-line-height:1.5;--bs-btn-border-width:1px;--bs-btn-border-radius:var(--bs-border-radius);height:calc(1.5em + .75rem + calc(var(--bs-border-width) * 2));min-height:calc(1.5em + .75rem + calc(var(--bs-border-width) * 2));display:inline-flex;align-items:center;justify-content:center;gap:.45rem;white-space:nowrap}
+.btn-antrean{--bs-btn-border-width:2px;--bs-btn-padding-y:.6rem;--bs-btn-padding-x:1.3rem;--bs-btn-font-size:1rem;--bs-btn-line-height:1.5;--bs-btn-font-weight:600;--bs-btn-border-radius:.6rem;--bs-btn-color:var(--utama-gelap);--bs-btn-bg:var(--sekunder);--bs-btn-border-color:var(--utama);--bs-btn-hover-color:var(--on-utama);--bs-btn-hover-bg:var(--utama);--bs-btn-hover-border-color:var(--utama);--bs-btn-active-color:var(--on-utama);--bs-btn-active-bg:var(--utama);--bs-btn-active-border-color:var(--utama);--bs-btn-focus-shadow-rgb:15,118,110;display:inline-flex;align-items:center;justify-content:center;gap:.45rem}
+[data-bs-theme="dark"] .btn-antrean{--bs-btn-color:var(--judul);--bs-btn-bg:var(--sekunder);--bs-btn-border-color:var(--utama);--bs-btn-hover-color:var(--on-utama);--bs-btn-hover-bg:var(--utama);--bs-btn-hover-border-color:var(--utama);--bs-btn-active-color:var(--on-utama);--bs-btn-active-bg:var(--utama);--bs-btn-active-border-color:var(--utama);--bs-btn-focus-shadow-rgb:77,208,196}
+#modalDetailLokasi .modal-footer .btn{margin:0;line-height:1.5;font-size:1rem}
+@media (max-width:576px){
+  #modalDetailLokasi .modal-footer{flex-direction:column;align-items:stretch}
+  #modalDetailLokasi .modal-footer .btn{width:100%}
+}
+/* ===== Akhir Halaman: Layanan ===== */
+
 /* ===== Halaman: Dokter / Direktori Tenaga Medis (PIC: Afif) ===== */
 .kartu-ringkasan{--bs-card-border-color:var(--garis)}
 .kartu-ringkasan .card-body{display:flex;flex-direction:column;justify-content:space-between}
