@@ -170,3 +170,150 @@ img,svg{max-width:100%}
   #modalDetailTenagaMedis .modal-footer .btn{width:100%}
 }
 /* ===== Akhir Halaman: Dokter ===== */
+
+/* ===== Halaman: Antrean (PIC: Beta) ===== */
+.kartu-panggilan-aktif{
+  background:var(--permukaan);
+  border-color:var(--garis);
+  border-left:5px solid var(--utama)
+}
+.kartu-panggilan-aktif:hover{
+  border-color:var(--garis);
+  border-left-color:var(--utama)
+}
+.label-panggilan{
+  color:var(--utama)
+}
+.nomor-panggilan{
+  font-family:var(--font-judul);
+  font-weight:800;
+  font-size:2.2rem;
+  line-height:1.1;
+  color:var(--aksen-teks)
+}
+.angka-stat-antrean{
+  font-family:var(--font-judul);
+  font-weight:800;
+  color:var(--judul)
+}
+.card-tabel-antrean{
+  overflow:hidden
+}
+.tabel-antrean{
+  --bs-table-bg:transparent;
+  --bs-table-color:var(--teks);
+  --bs-table-border-color:var(--garis);
+  --bs-table-hover-bg:var(--sekunder);
+  --bs-table-hover-color:var(--teks)
+}
+.tabel-antrean thead th{
+  background:var(--sekunder);
+  color:var(--judul);
+  font-family:var(--font-judul);
+  font-weight:800;
+  border-bottom:2px solid var(--garis-halus);
+  white-space:nowrap;
+  padding:.85rem 1rem
+}
+.tabel-antrean tbody td{
+  padding:.8rem 1rem
+}
+.tabel-antrean tbody tr:last-child td{
+  border-bottom:0
+}
+.tabel-antrean tbody tr:hover .badge-poli{
+  background:var(--permukaan)
+}
+.nomor-antrean-sel{
+  font-weight:700;
+  color:var(--utama);
+  white-space:nowrap
+}
+.badge-status-antrean{
+  font-weight:600;
+  font-size:.82rem;
+  padding:.4em .75em;
+  border:1px solid transparent;
+  white-space:nowrap
+}
+.status-arrived{
+  background:#FFF7ED;
+  color:#9A3412;
+  border-color:#FDBA74
+}
+.status-triaged{
+  background:#E6F4F1;
+  color:#0B5B55;
+  border-color:#0F766E
+}
+.status-in-progress{
+  background:#0F766E;
+  color:#FFFFFF;
+  border-color:#0B5B55
+}
+.status-finished{
+  background:#E8F5E9;
+  color:#14532D;
+  border-color:#86EFAC
+}
+.status-cancelled{
+  background:#FEF2F2;
+  color:#991B1B;
+  border-color:#FCA5A5
+}
+[data-bs-theme="dark"] .status-arrived{
+  background:#2B2012;
+  color:#FDBA74;
+  border-color:#8A5A2B
+}
+[data-bs-theme="dark"] .status-triaged{
+  background:#183330;
+  color:#8FE3D9;
+  border-color:#4DD0C4
+}
+[data-bs-theme="dark"] .status-in-progress{
+  background:#4DD0C4;
+  color:#07201D;
+  border-color:#8FE3D9
+}
+[data-bs-theme="dark"] .status-finished{
+  background:#122E22;
+  color:#86EFAC;
+  border-color:#2F855A
+}
+[data-bs-theme="dark"] .status-cancelled{
+  background:#33181A;
+  color:#FCA5A5;
+  border-color:#9B2C2C
+}
+@media (max-width:576px){
+  .nomor-panggilan{
+    font-size:1.85rem
+  }
+  .tabel-antrean thead th,
+  .tabel-antrean tbody td{
+    padding:.65rem .75rem;
+    font-size:.9rem
+  }
+}
+@media print{
+  .kartu-panggilan-aktif{
+    border:1px solid #999;
+    border-left:4px solid #0F766E
+  }
+  .card-tabel-antrean{
+    overflow:visible
+  }
+  .card-tabel-antrean .table-responsive{
+    overflow:visible
+  }
+  .badge-status-antrean{
+    background:#fff!important;
+    color:#000!important;
+    border:1px solid #666!important
+  }
+  .nomor-antrean-sel{
+    color:#000
+  }
+}
+/* ===== Akhir Halaman: Antrean ===== */

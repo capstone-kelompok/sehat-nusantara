@@ -1183,3 +1183,299 @@ if (wadahLayanan) {
   });
 })();
 // ===== Akhir Halaman: Dokter / Direktori Tenaga Medis =====
+
+// ===== Halaman: Antrean (PIC: Beta) =====
+const KUNCI_ANTREAN_KLINIK = "antreanKlinik";
+
+function bacaDaftarAntreanStorage() {
+  try {
+    const mentah = localStorage.getItem(KUNCI_ANTREAN_KLINIK);
+    if (!mentah) return [];
+    const hasil = JSON.parse(mentah);
+    return Array.isArray(hasil) ? hasil : [];
+  } catch (e) {
+    return [];
+  }
+}
+
+function simpanDaftarAntreanStorage(daftar) {
+  try {
+    localStorage.setItem(KUNCI_ANTREAN_KLINIK, JSON.stringify(daftar));
+  } catch (e) {
+    /* penyimpanan diblokir atau penuh: abaikan tanpa mengganggu pengguna */
+  }
+}
+
+// Alur otomatis dari halaman pendaftaran.html ke localStorage("antreanKlinik")
+const formDaftarAntrean = document.getElementById("formPendaftaran");
+if (formDaftarAntrean) {
+  // Sinkronisasi penghitung nomor antrean agar tidak duplikat setelah refresh/pindah halaman
+  const dataTersimpanAwal = bacaDaftarAntreanStorage();
+  if (typeof penghitungAntrean !== "undefined") {
+    for (const item of dataTersimpanAwal) {
+      if (!item || typeof item.nomor !== "string") continue;
+      const cocok = item.nomor.trim().match(/^([A-Z]+)-(\d+)$/);
+      if (!cocok) continue;
+      const kode = cocok[1];
+      const angka = Number(cocok[2]);
+      if (Object.prototype.hasOwnProperty.call(penghitungAntrean, kode) && angka > penghitungAntrean[kode]) {
+        penghitungAntrean[kode] = angka;
+      }
+    }
+  }
+
+  function ambilNilaiRingkasan(labelDicari) {
+    const barisRingkasan = document.querySelectorAll("#isiRingkasan tr");
+    for (const tr of barisRingkasan) {
+      const th = tr.querySelector("th");
+      const td = tr.querySelector("td");
+      if (th && td && th.textContent.trim().toLowerCase() === labelDicari.toLowerCase()) {
+        return td.textContent.trim();
+      }
+    }
+    return "";
+  }
+
+  function cariKodePoliDariNama(namaPoli) {
+    const target = namaPoli.trim().toLowerCase();
+    for (const p of daftarPoli) {
+      if (p.nama.toLowerCase() === target || p.kode.toLowerCase() === target) {
+        return p.kode;
+      }
+    }
+    return "";
+  }
+
+  function cariDokterDariNama(namaDokter) {
+    const target = namaDokter.trim().toLowerCase();
+    for (const d of daftarDokter) {
+      if (d.nama.toLowerCase() === target) return d;
+    }
+    return null;
+  }
+
+  let nomorSebelumSubmit = "";
+
+  // Fase capture: catat nomor antrean sebelum handler validasi utama berjalan
+  formDaftarAntrean.addEventListener("submit", function () {
+    const elNomor = document.getElementById("nomorAntrean");
+    nomorSebelumSubmit = elNomor ? elNomor.textContent.trim() : "";
+  }, true);
+
+  // Fase bubble: berjalan setelah handler utama pendaftaran selesai memanggil tampilkanRingkasan()
+  formDaftarAntrean.addEventListener("submit", function () {
+    const elNomor = document.getElementById("nomorAntrean");
+    const nomorSekarang = elNomor ? elNomor.textContent.trim() : "";
+    if (nomorSekarang === "" || nomorSekarang === nomorSebelumSubmit) return;
+
+    const elNama = document.getElementById("nama");
+    const elPoli = document.getElementById("poli");
+    const elDokter = document.getElementById("dokter");
+    const elTglKunjungan = document.getElementById("tglKunjungan");
+
+    // Baca dari #isiRingkasan (aman saat fallback alert offline sudah me-reset form), dengan fallback ke input
+    const namaPasien = ambilNilaiRingkasan("Nama pasien") || (elNama ? elNama.value.trim() : "");
+    const namaPoliRingkasan = ambilNilaiRingkasan("Poliklinik");
+    const kodePoli = cariKodePoliDariNama(namaPoliRingkasan) || (elPoli ? elPoli.value : "");
+    const namaDokterRingkasan = ambilNilaiRingkasan("Dokter");
+    const dokterCocok = cariDokterDariNama(namaDokterRingkasan) ||
+      daftarDokter.find((d) => elDokter && d.id === Number(elDokter.value));
+    const tglKunjungan = ambilNilaiRingkasan("Tanggal kunjungan") || (elTglKunjungan ? elTglKunjungan.value : "");
+
+    if (!namaPasien || !kodePoli) return;
+
+    const daftarSaatIni = bacaDaftarAntreanStorage();
+    const sudahAda = daftarSaatIni.some((x) => x && x.nomor === nomorSekarang);
+    if (sudahAda) return;
+
+    // Jaga privasi: tidak menyimpan NIK atau keluhan ke daftar antrean publik
+    daftarSaatIni.push({
+      nomor: nomorSekarang,
+      nama: namaPasien,
+      poli: kodePoli,
+      dokterId: dokterCocok ? dokterCocok.id : 0,
+      dokterNama: dokterCocok ? dokterCocok.nama : namaDokterRingkasan,
+      tglKunjungan: tglKunjungan,
+      dibuatPada: new Date().toISOString(),
+      status: "arrived",
+      urutanPanggilan: 0
+    });
+    simpanDaftarAntreanStorage(daftarSaatIni);
+
+    // Pastikan penghitung lokal selalu mengikuti nomor terbaru
+    const cocokNomor = nomorSekarang.match(/^([A-Z]+)-(\d+)$/);
+    if (cocokNomor && typeof penghitungAntrean !== "undefined") {
+      const kode = cocokNomor[1];
+      const angka = Number(cocokNomor[2]);
+      if (Object.prototype.hasOwnProperty.call(penghitungAntrean, kode) && angka > penghitungAntrean[kode]) {
+        penghitungAntrean[kode] = angka;
+      }
+    }
+  }, false);
+}
+
+const wadahAntrean = document.getElementById("daftar-antrean");
+if (wadahAntrean) {
+  const $a = (id) => document.getElementById(id);
+
+  // Pemetaan kode status internal (standar kunjungan SATUSEHAT) ke label bahasa Indonesia
+  const labelStatusKunjungan = {
+    arrived: "Menunggu",
+    triaged: "Dipanggil",
+    "in-progress": "Sedang dilayani",
+    finished: "Selesai",
+    cancelled: "Dibatalkan"
+  };
+
+  // Data awal kunjungan harian poliklinik
+  const dataAwalAntrean = [
+    { nomor: "UMUM-004", nama: "Bambang Wijaya", poli: "UMUM", dokterId: 1, status: "finished", urutanPanggilan: 1 },
+    { nomor: "UMUM-005", nama: "Sari Wulandari", poli: "UMUM", dokterId: 2, status: "in-progress", urutanPanggilan: 2 },
+    { nomor: "UMUM-006", nama: "Dimas Saputra", poli: "UMUM", dokterId: 1, status: "arrived", urutanPanggilan: 0 },
+    { nomor: "GIGI-006", nama: "Nadia Kusuma", poli: "GIGI", dokterId: 3, status: "triaged", urutanPanggilan: 3 },
+    { nomor: "KIA-006", nama: "Ratna Dewi", poli: "KIA", dokterId: 5, status: "arrived", urutanPanggilan: 0 },
+    { nomor: "GIZI-006", nama: "Arif Hidayat", poli: "GIZI", dokterId: 7, status: "arrived", urutanPanggilan: 0 }
+  ];
+
+  // Baca data tambahan secara read-only dari localStorage("antreanKlinik") jika tersedia
+  function bacaAntreanTersimpan() {
+    const hasil = bacaDaftarAntreanStorage();
+    return hasil.filter((item) => {
+      if (!item || typeof item !== "object") return false;
+      const nomorValid = typeof item.nomor === "string" && item.nomor.trim() !== "";
+      const namaValid = typeof item.nama === "string" && item.nama.trim() !== "";
+      const poliValid = typeof item.poli === "string" && ambilNamaPoli(item.poli) !== "";
+      return nomorValid && namaValid && poliValid;
+    }).map((item) => ({
+      nomor: item.nomor.trim(),
+      nama: item.nama.trim(),
+      poli: item.poli,
+      dokterId: Number(item.dokterId) || 0,
+      dokterNama: typeof item.dokterNama === "string"
+        ? item.dokterNama.trim()
+        : (typeof item.namaDokter === "string" ? item.namaDokter.trim() : ""),
+      tglKunjungan: typeof item.tglKunjungan === "string" ? item.tglKunjungan.trim() : "",
+      status: Object.prototype.hasOwnProperty.call(labelStatusKunjungan, item.status) ? item.status : "arrived",
+      urutanPanggilan: Number(item.urutanPanggilan) || 0
+    }));
+  }
+
+  function gabungDataAntrean() {
+    const gabungan = dataAwalAntrean.slice();
+    const tersimpan = bacaAntreanTersimpan();
+    const nomorAda = new Set(gabungan.map((x) => x.nomor));
+    for (const item of tersimpan) {
+      if (!nomorAda.has(item.nomor)) {
+        gabungan.push(item);
+        nomorAda.add(item.nomor);
+      }
+    }
+    return gabungan;
+  }
+
+  let dataAntrean = gabungDataAntrean();
+
+  // Isi pilihan filter poliklinik dari fungsi bersama
+  isiPilihanPoli("filterPoliAntrean", true);
+
+  function cariNamaDokter(item) {
+    const dokter = daftarDokter.find((d) => d.id === Number(item.dokterId));
+    if (dokter) return dokter.nama;
+    if (item.dokterNama) return item.dokterNama;
+    return "-";
+  }
+
+  function perbaruiStatistik() {
+    let menunggu = 0;
+    let aktif = 0;
+    let selesai = 0;
+    for (const item of dataAntrean) {
+      if (item.status === "arrived") menunggu++;
+      else if (item.status === "triaged" || item.status === "in-progress") aktif++;
+      else if (item.status === "finished") selesai++;
+    }
+    $a("statTotal").textContent = String(dataAntrean.length);
+    $a("statMenunggu").textContent = String(menunggu);
+    $a("statAktif").textContent = String(aktif);
+    $a("statSelesai").textContent = String(selesai);
+  }
+
+  function perbaruiLayarPanggilan() {
+    const kandidat = dataAntrean.filter((item) => item.status === "triaged" || item.status === "in-progress");
+    const badgeEl = $a("panggilanStatus");
+
+    if (kandidat.length === 0) {
+      $a("panggilanNomor").textContent = "-";
+      $a("panggilanNama").textContent = "Belum ada pasien dipanggil";
+      badgeEl.textContent = "Siap";
+      badgeEl.className = "badge badge-status-antrean status-triaged";
+      $a("panggilanDetail").textContent = "Informasi poliklinik dan dokter akan tampil saat antrean dipanggil.";
+      return;
+    }
+
+    kandidat.sort((a, b) => b.urutanPanggilan - a.urutanPanggilan);
+    const aktif = kandidat[0];
+
+    $a("panggilanNomor").textContent = aktif.nomor;
+    $a("panggilanNama").textContent = aktif.nama;
+    badgeEl.textContent = labelStatusKunjungan[aktif.status];
+    badgeEl.className = "badge badge-status-antrean status-" + aktif.status;
+    $a("panggilanDetail").textContent = ambilNamaPoli(aktif.poli) + " \u2022 " + cariNamaDokter(aktif);
+  }
+
+  function renderTabelAntrean() {
+    const poliFilter = $a("filterPoliAntrean").value;
+    const statusFilter = $a("filterStatusAntrean").value;
+    const kataKunci = $a("cariAntrean").value.trim().toLowerCase();
+
+    const hasil = dataAntrean.filter((item) => {
+      if (poliFilter !== "SEMUA" && item.poli !== poliFilter) return false;
+      if (statusFilter !== "SEMUA" && item.status !== statusFilter) return false;
+      if (kataKunci !== "") {
+        const namaDokter = cariNamaDokter(item).toLowerCase();
+        const cocok =
+          item.nomor.toLowerCase().includes(kataKunci) ||
+          item.nama.toLowerCase().includes(kataKunci) ||
+          namaDokter.includes(kataKunci);
+        if (!cocok) return false;
+      }
+      return true;
+    });
+
+    if (hasil.length === 0) {
+      wadahAntrean.innerHTML = '<tr><td colspan="5" class="text-center py-4">Tidak ada antrean yang sesuai dengan filter atau pencarian.</td></tr>';
+    } else {
+      let html = "";
+      for (const item of hasil) {
+        const teksStatus = labelStatusKunjungan[item.status] || "Menunggu";
+        html += `<tr>
+          <td><span class="nomor-antrean-sel">${amankanTeks(item.nomor)}</span></td>
+          <td class="fw-semibold">${amankanTeks(item.nama)}</td>
+          <td><span class="badge badge-poli">${amankanTeks(ambilNamaPoli(item.poli))}</span></td>
+          <td>${amankanTeks(cariNamaDokter(item))}</td>
+          <td><span class="badge badge-status-antrean status-${amankanTeks(item.status)}">${amankanTeks(teksStatus)}</span></td>
+        </tr>`;
+      }
+      wadahAntrean.innerHTML = html;
+    }
+
+    perbaruiStatistik();
+    perbaruiLayarPanggilan();
+  }
+
+  $a("filterPoliAntrean").addEventListener("change", renderTabelAntrean);
+  $a("filterStatusAntrean").addEventListener("change", renderTabelAntrean);
+  $a("cariAntrean").addEventListener("input", renderTabelAntrean);
+
+  // Sinkronisasi otomatis lintas tab ketika pendaftaran baru tersimpan dari tab lain
+  window.addEventListener("storage", function (e) {
+    if (e.key === KUNCI_ANTREAN_KLINIK || e.key === null) {
+      dataAntrean = gabungDataAntrean();
+      renderTabelAntrean();
+    }
+  });
+
+  // Render awal saat halaman dibuka
+  renderTabelAntrean();
+}
+// ===== Akhir Halaman: Antrean =====
