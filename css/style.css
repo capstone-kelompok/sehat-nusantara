@@ -317,3 +317,40 @@ img,svg{max-width:100%}
   }
 }
 /* ===== Akhir Halaman: Antrean ===== */
+
+/* ===== Halaman: Pendaftaran (PIC: Raffi) ===== */
+.modal-footer-ringkasan{
+  display:flex;
+  flex-wrap:nowrap;
+  align-items:center;
+  justify-content:flex-end;
+  gap:.5rem
+}
+.modal-footer-ringkasan .btn{
+  width:auto;
+  flex:0 1 auto;
+  white-space:nowrap;
+  margin:0
+}
+@media (max-width:576px){
+  .modal-footer-ringkasan{
+    gap:.35rem;
+    padding:.75rem
+  }
+  .modal-footer-ringkasan .btn{
+    flex:1 1 auto;
+    padding:.45rem .55rem;
+    font-size:.8rem;
+    gap:.3rem
+  }
+}
+@media (max-width:380px){
+  .modal-footer-ringkasan .btn{
+    padding:.4rem .4rem;
+    font-size:.75rem
+  }
+  .modal-footer-ringkasan .btn .bi{
+    display:none
+  }
+}
+/* ===== Akhir Halaman: Pendaftaran ===== */
