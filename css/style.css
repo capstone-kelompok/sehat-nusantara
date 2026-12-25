@@ -399,29 +399,28 @@ img,svg{max-width:100%}
   padding:1rem 1.25rem
 }
 .gauge-wadah{
-  max-width:440px;
+  max-width:520px;
   margin:0 auto
 }
 .gauge-svg{
   width:100%;
   height:auto;
-  display:block;
-  overflow:visible
+  display:block
 }
 .gauge-label{
   font-family:var(--font-isi);
-  font-size:11px;
+  font-size:13px;
   font-weight:700;
   fill:var(--teks)
 }
 .gauge-sublabel{
   font-family:var(--font-isi);
-  font-size:9.5px;
+  font-size:11px;
   font-weight:600;
   fill:var(--bs-secondary-color)
 }
 .gauge-jarum{
-  transform-origin:210px 195px;
+  transform-origin:270px 202px;
   transform:rotate(-90deg);
   transition:transform .75s cubic-bezier(.22,1,.36,1)
 }
