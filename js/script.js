@@ -1470,3 +1470,86 @@ if (wadahAntrean) {
   renderTabelAntrean();
 }
 // ===== Akhir Halaman: Antrean =====
+
+// ===== Halaman: Pendaftaran (PIC: Raffi) =====
+const formPendaftaranRaffi = document.getElementById("formPendaftaran");
+if (formPendaftaranRaffi) {
+  const elNikRaffi = document.getElementById("nik");
+  const elIsiRingkasanRaffi = document.getElementById("isiRingkasan");
+  const elModalRingkasanRaffi = document.getElementById("modalRingkasan");
+
+  const petaIhsSimulasiRaffi = new Map();
+
+  // Membuat IHS Number simulasi deterministik berawalan SIM- berdasarkan NIK
+  function buatIhsSimulasiRaffi(nik) {
+    if (!/^\d{16}$/.test(nik)) return "";
+    if (petaIhsSimulasiRaffi.has(nik)) return petaIhsSimulasiRaffi.get(nik);
+
+    let hash = 5381;
+    for (let i = 0; i < nik.length; i++) {
+      hash = ((hash * 33) ^ nik.charCodeAt(i)) >>> 0;
+    }
+    const kode = String(hash % 10000000000).padStart(10, "0");
+    const ihs = "SIM-P" + kode;
+    petaIhsSimulasiRaffi.set(nik, ihs);
+    return ihs;
+  }
+
+  // Menyamarkan sebagian digit NIK pada ringkasan dan hasil cetak (contoh: 3571********0001)
+  function samarkanNikRaffi(nik) {
+    const bersih = String(nik || "").trim();
+    if (!/^\d{16}$/.test(bersih)) return bersih;
+    return bersih.slice(0, 4) + "********" + bersih.slice(-4);
+  }
+
+  // Samarkan NIK dan sisipkan IHS Number (Simulasi) pada ringkasan dan hasil cetak
+  // Nilai input #nik tidak diubah sehingga validasi dan kebutuhan data internal tetap terjaga
+  function terapkanPrivasiRingkasanRaffi() {
+    if (!elIsiRingkasanRaffi) return;
+    const barisNik = Array.from(elIsiRingkasanRaffi.querySelectorAll("tr")).find((tr) => {
+      const th = tr.querySelector("th");
+      return th && th.textContent.trim() === "NIK";
+    });
+    if (!barisNik) return;
+
+    const selNik = barisNik.querySelector("td");
+    const nikAsli = selNik ? selNik.textContent.trim() : "";
+    if (selNik && /^\d{16}$/.test(nikAsli)) {
+      selNik.textContent = samarkanNikRaffi(nikAsli);
+    }
+
+    const sudahAdaIhs = Array.from(elIsiRingkasanRaffi.querySelectorAll("tr")).some((tr) => {
+      const th = tr.querySelector("th");
+      return th && th.textContent.trim() === "IHS Number (Simulasi)";
+    });
+    if (!sudahAdaIhs) {
+      const ihs = buatIhsSimulasiRaffi(nikAsli || (elNikRaffi ? elNikRaffi.value.trim() : ""));
+      if (ihs !== "") {
+        const trIhs = document.createElement("tr");
+        const thIhs = document.createElement("th");
+        thIhs.scope = "row";
+        thIhs.className = "w-40";
+        thIhs.textContent = "IHS Number (Simulasi)";
+        const tdIhs = document.createElement("td");
+        tdIhs.textContent = ihs + " (bukan resmi SATUSEHAT)";
+        trIhs.appendChild(thIhs);
+        trIhs.appendChild(tdIhs);
+        barisNik.insertAdjacentElement("afterend", trIhs);
+      }
+    }
+  }
+
+  if (elIsiRingkasanRaffi && typeof MutationObserver !== "undefined") {
+    const pengamatRingkasanRaffi = new MutationObserver(function () {
+      pengamatRingkasanRaffi.disconnect();
+      terapkanPrivasiRingkasanRaffi();
+      pengamatRingkasanRaffi.observe(elIsiRingkasanRaffi, { childList: true });
+    });
+    pengamatRingkasanRaffi.observe(elIsiRingkasanRaffi, { childList: true });
+  }
+
+  if (elModalRingkasanRaffi) {
+    elModalRingkasanRaffi.addEventListener("show.bs.modal", terapkanPrivasiRingkasanRaffi);
+  }
+}
+// ===== Akhir Halaman: Pendaftaran =====
