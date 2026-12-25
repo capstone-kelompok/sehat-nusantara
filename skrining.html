@@ -132,21 +132,19 @@
 
           <!-- Kanan (Desktop) / Bawah (HP): Gauge Meter Setengah Lingkaran -->
           <div class="col-lg-7 text-center">
-            <div class="gauge-wadah">
-              <svg id="gaugeSvg" class="gauge-svg" viewBox="0 0 420 235" role="img" aria-labelledby="gaugeTitle gaugeDesc">
+            <div class="gauge-wadah mb-3">
+              <svg id="gaugeSvg" class="gauge-svg" viewBox="0 0 540 245" role="img" aria-labelledby="gaugeTitle gaugeDesc">
                 <title id="gaugeTitle">Gauge Meter Hasil Skrining</title>
                 <desc id="gaugeDesc">Indikator setengah lingkaran berwarna yang menunjukkan kategori hasil pengukuran.</desc>
                 <g id="gaugeSegmen"></g>
                 <g id="gaugeLabelGrup"></g>
                 <g id="gaugeJarum" class="gauge-jarum">
-                  <polygon class="gauge-jarum-batang" points="204,195 210,72 216,195"/>
+                  <polygon class="gauge-jarum-batang" points="264,202 270,86 276,202"/>
                 </g>
-                <circle cx="210" cy="195" r="14" class="gauge-pivot-luar"/>
-                <circle cx="210" cy="195" r="6" class="gauge-pivot-dalam"/>
+                <circle cx="270" cy="202" r="14" class="gauge-pivot-luar"/>
+                <circle cx="270" cy="202" r="6" class="gauge-pivot-dalam"/>
               </svg>
             </div>
-
-            <div class="legenda-gauge mb-3" id="legendaGauge" aria-label="Keterangan warna kategori"></div>
 
             <div class="mb-2" id="wadahStatusHasil" aria-live="polite">
               <span class="hasil-badge-skrining badge-poli" id="badgeStatusHasil">Belum ada hasil</span>
@@ -158,10 +156,6 @@
           </div>
         </div>
       </div>
-    </div>
-
-    <div class="catatan-pendaftaran mt-4" role="note">
-      <i class="bi bi-exclamation-circle me-1" aria-hidden="true"></i><strong>Catatan Penting (Simulasi):</strong> Hasil perhitungan di halaman ini hanya merupakan <strong>skrining awal mandiri</strong> dan <strong>bukan diagnosis medis dokter</strong>. Seluruh data diproses lokal di browser Anda dan tidak disimpan ke server. Konsultasikan hasil Anda dengan tenaga medis di Klinik Pratama Sehat Nusantara.
     </div>
   </div>
 </section>

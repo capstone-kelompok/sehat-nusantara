@@ -14,7 +14,6 @@
   const gaugeSegmen = document.getElementById("gaugeSegmen");
   const gaugeLabelGrup = document.getElementById("gaugeLabelGrup");
   const gaugeJarum = document.getElementById("gaugeJarum");
-  const legendaGauge = document.getElementById("legendaGauge");
   const badgeStatus = document.getElementById("badgeStatusHasil");
   const teksNilai = document.getElementById("teksNilaiHasil");
   const teksSaran = document.getElementById("teksSaranHasil");
@@ -24,10 +23,10 @@
   const panelSkrining = document.getElementById("panelSkrining");
 
   const SVG_NS = "http://www.w3.org/2000/svg";
-  const CX = 210;
-  const CY = 195;
-  const R_LUAR = 128;
-  const R_DALAM = 80;
+  const CX = 270;
+  const CY = 202;
+  const R_LUAR = 118;
+  const R_DALAM = 74;
 
   // Konversi nilai ke sudut 0..1 pada rentang [min, max]
   function clamp(val, min, max) {
@@ -309,7 +308,6 @@
   function gambarGauge(segmenList) {
     gaugeSegmen.innerHTML = "";
     gaugeLabelGrup.innerHTML = "";
-    legendaGauge.innerHTML = "";
 
     const total = segmenList.length;
     const lebarSudut = 180 / total;
@@ -339,16 +337,17 @@
         "stroke-width": "1.5"
       }));
 
-      // Posisi label di luar busur
+      // Posisi label di luar busur dengan ruang kiri-kanan lega agar tidak terpotong di HP
       const tengah = (i + 0.5) * lebarSudut;
-      const pLabel = titikPolar(R_LUAR + 24, tengah);
+      const jarakLabel = (tengah < 45 || tengah > 135) ? R_LUAR + 18 : R_LUAR + 24;
+      const pLabel = titikPolar(jarakLabel, tengah);
       let anchor = "middle";
-      if (tengah < 60) anchor = "end";
-      else if (tengah > 120) anchor = "start";
+      if (tengah < 65) anchor = "end";
+      else if (tengah > 115) anchor = "start";
 
       const txt = buatElSvg("text", {
         x: pLabel.x.toFixed(2),
-        y: (pLabel.y - 2).toFixed(2),
+        y: (pLabel.y - 3).toFixed(2),
         "text-anchor": anchor,
         "class": "gauge-label"
       });
@@ -357,24 +356,12 @@
 
       const sub = buatElSvg("text", {
         x: pLabel.x.toFixed(2),
-        y: (pLabel.y + 11).toFixed(2),
+        y: (pLabel.y + 12).toFixed(2),
         "text-anchor": anchor,
         "class": "gauge-sublabel"
       });
       sub.textContent = seg.sub;
       gaugeLabelGrup.appendChild(sub);
-
-      // Legenda ringkas di bawah SVG (membantu keterbacaan di HP)
-      const item = document.createElement("span");
-      item.className = "legenda-item";
-      const titik = document.createElement("span");
-      titik.className = "legenda-titik";
-      titik.style.backgroundColor = seg.warna;
-      const nama = document.createElement("span");
-      nama.textContent = seg.label + " " + seg.sub;
-      item.appendChild(titik);
-      item.appendChild(nama);
-      legendaGauge.appendChild(item);
     });
   }
 

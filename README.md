@@ -15,6 +15,21 @@ Aplikasi web **Klinik Pratama Sehat Nusantara** (Kota Kediri) berbasis frontend 
 
 ---
 
+## Navigasi & Fitur Utama
+
+Urutan menu navigasi utama di seluruh halaman:
+
+**Beranda** → **Layanan** → **Dokter** → **Pendaftaran** → **Skrining** → **Antrean**
+
+- **Beranda (`index.html`)** — Sapaan dinamis, akses cepat daftar/antrean, ringkasan 4 poliklinik, 4 kartu pintasan Skrining Mandiri, alur 3 langkah berobat, dan jadwal dokter praktik hari ini secara real-time.
+- **Layanan (`layanan.html`)** — Pencarian dan filter poliklinik, detail ruangan/unit layanan (`Location` FHIR R4), dan jam operasional.
+- **Dokter (`dokter.html`)** — Direktori tenaga medis (`Practitioner` FHIR R4), filter berdasarkan poliklinik, serta detail jadwal praktik.
+- **Pendaftaran (`pendaftaran.html`)** — Formulir pendaftaran pasien online (`Patient` FHIR R4) dengan validasi NIK 16 digit, nomor HP, tanggal kunjungan, ringkasan nomor antrean, dan fitur cetak.
+- **Skrining Mandiri (`skrining.html` & `js/skrining.js`)** — Cek Kesehatan Mandiri dengan 4 pengecekan (**IMT/BMI**, **Tekanan Darah**, **Gula Darah Sewaktu**, dan **Kolesterol Total**) menggunakan **gauge meter setengah lingkaran** (SVG/CSS murni), saran singkat, serta rekomendasi pendaftaran ke poli yang sesuai.
+- **Antrean (`antrean.html`)** — Monitoring nomor antrean panggilan aktif dan status kunjungan pasien (`Encounter` FHIR R4).
+
+---
+
 ## Pembagian Tugas (PIC & Branch)
 
 | No | PIC | GitHub | File Tanggung Jawab | Fokus Fitur & Resource FHIR | Branch |
@@ -23,7 +38,8 @@ Aplikasi web **Klinik Pratama Sehat Nusantara** (Kota Kediri) berbasis frontend 
 | 2 | Divia | `@civiliath` | `layanan.html` | Layanan Klinik & `Location` | `feat/layanan` |
 | 3 | Afif | `@adiwangsae` | `dokter.html` | Dokter, `Practitioner` & jadwal praktik | `feat/dokter` |
 | 4 | Raffi | `@RaffiRamadhan02` | `pendaftaran.html` | Pendaftaran, `Patient`, validasi NIK 16 digit & IHS Number | `feat/pendaftaran` |
-| 5 | Beta | `@bees55` | `antrean.html` | Halaman antrean poli & monitoring status kunjungan pasien (Encounter) | `feat/antrean` |
+| 5 | Beta | `@bees55` | `antrean.html` | Halaman antrean poli & monitoring status kunjungan pasien (`Encounter`) | `feat/antrean` |
+| Tambahan | Tim | — | `skrining.html`, `js/skrining.js` | Skrining Kesehatan Mandiri (IMT/BMI, Tekanan Darah, Gula Darah, Kolesterol) | `feat/skrining` |
 
 ---
 
@@ -38,13 +54,15 @@ sehat-nusantara/
 ├── img/
 │   └── logo.svg                   # Logo & favicon Klinik Sehat Nusantara
 ├── js/
-│   └── script.js                  # JavaScript bersama (data simulasi, logika form, dll.)
+│   ├── script.js                  # JavaScript bersama (data simulasi, logika form, dll.)
+│   └── skrining.js                # Logika khusus halaman Skrining Mandiri & gauge meter SVG
 ├── .gitignore                     # Mengecualikan file internal (AGENTS.md, PRD.md)
 ├── index.html                     # Beranda & navigasi global (PIC: Rizky)
 ├── layanan.html                   # Layanan Klinik & Location (PIC: Divia)
 ├── dokter.html                    # Dokter, Practitioner & jadwal (PIC: Afif)
 ├── pendaftaran.html               # Pendaftaran, Patient, NIK & IHS (PIC: Raffi)
-├── antrean.html                   # Antrean poli, Encounter & preview JSON FHIR (PIC: Beta — direncanakan)
+├── skrining.html                  # Skrining Kesehatan Mandiri (gauge meter setengah lingkaran)
+├── antrean.html                   # Antrean poli & monitoring kunjungan Encounter (PIC: Beta)
 ├── CONTRIBUTING.md                # Panduan alur Git, branch, commit & PR
 └── README.md                      # Dokumentasi utama proyek
 ```
