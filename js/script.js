@@ -615,7 +615,7 @@ if (wadahLayanan) {
             <div class="baris-tombol mt-auto">
               <a href="pendaftaran.html?poli=${encodeURIComponent(item.kodePoli)}" class="btn btn-aksen flex-grow-1">Daftar</a>
               <button type="button" class="btn btn-garis" data-detail-lokasi="${amankanHtmlLayanan(item.id)}">Detail</button>
-              <a href="#" class="btn btn-antrean w-100" data-cek-antrean="${amankanHtmlLayanan(item.kodePoli)}" title="Tautan halaman antrean akan dihubungkan setelah file antrean tersedia"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
+              <a href="antrean.html" class="btn btn-antrean w-100" data-cek-antrean="${amankanHtmlLayanan(item.kodePoli)}"><i class="bi bi-hourglass-split" aria-hidden="true"></i><span>Cek Antrean</span></a>
             </div>
           </div>
         </article>
@@ -681,7 +681,10 @@ if (wadahLayanan) {
     if (elJenis) elJenis.innerHTML = item.layanan.map((l) => "<li>" + amankanHtmlLayanan(l) + "</li>").join("");
     if (elProsedur) elProsedur.innerHTML = item.prosedur.map((p) => "<li>" + amankanHtmlLayanan(p) + "</li>").join("");
     if (elDaftar) elDaftar.href = "pendaftaran.html?poli=" + encodeURIComponent(item.kodePoli);
-    if (elAntrean) elAntrean.dataset.cekAntrean = item.kodePoli;
+    if (elAntrean) {
+      elAntrean.href = "antrean.html";
+      elAntrean.dataset.cekAntrean = item.kodePoli;
+    }
 
     if (typeof bootstrap !== "undefined") {
       bootstrap.Modal.getOrCreateInstance(modalEl).show();
@@ -701,22 +704,10 @@ if (wadahLayanan) {
   }
 
   wadahLayanan.addEventListener("click", function (e) {
-    const tombolAntrean = e.target.closest("[data-cek-antrean]");
-    if (tombolAntrean && tombolAntrean.getAttribute("href") === "#") {
-      e.preventDefault();
-      return;
-    }
     const tombol = e.target.closest("[data-detail-lokasi]");
     if (!tombol) return;
     bukaModalDetailLayanan(tombol.dataset.detailLokasi);
   });
-
-  const tombolAntreanModal = document.getElementById("detailTautanAntrean");
-  if (tombolAntreanModal) {
-    tombolAntreanModal.addEventListener("click", function (e) {
-      if (this.getAttribute("href") === "#") e.preventDefault();
-    });
-  }
 }
 // ===== Akhir Halaman: Layanan =====
 
