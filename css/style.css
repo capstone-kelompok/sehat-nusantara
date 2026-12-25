@@ -317,3 +317,134 @@ img,svg{max-width:100%}
   }
 }
 /* ===== Akhir Halaman: Antrean ===== */
+
+/* ===== Halaman: Skrining Kesehatan Mandiri ===== */
+.kartu-skrining{
+  cursor:pointer;
+  transition:border-color .15s ease,box-shadow .15s ease,transform .15s ease;
+  border:2px solid var(--garis)
+}
+.kartu-skrining:hover{
+  border-color:var(--utama);
+  transform:translateY(-2px)
+}
+.kartu-skrining.aktif{
+  border-color:var(--utama);
+  background:var(--sekunder);
+  box-shadow:0 0 0 .2rem var(--cincin-fokus)
+}
+.kartu-skrining .btn-pilih-skrining{
+  background:var(--permukaan);
+  border:1.5px solid var(--garis);
+  color:var(--judul);
+  font-weight:600;
+  border-radius:.55rem;
+  transition:all .15s ease
+}
+.kartu-skrining.aktif .btn-pilih-skrining,
+.kartu-skrining:hover .btn-pilih-skrining{
+  background:var(--utama);
+  border-color:var(--utama);
+  color:var(--on-utama)
+}
+.kartu-skrining.aktif .ikon-poli{
+  background:var(--permukaan)
+}
+.panel-skrining{
+  border:1px solid var(--garis);
+  border-radius:.9rem;
+  background:var(--permukaan);
+  overflow:hidden
+}
+.panel-skrining-header{
+  background:var(--sekunder);
+  border-bottom:1px solid var(--garis);
+  padding:1rem 1.25rem
+}
+.gauge-wadah{
+  max-width:440px;
+  margin:0 auto
+}
+.gauge-svg{
+  width:100%;
+  height:auto;
+  display:block;
+  overflow:visible
+}
+.gauge-label{
+  font-family:var(--font-isi);
+  font-size:11px;
+  font-weight:700;
+  fill:var(--teks)
+}
+.gauge-sublabel{
+  font-family:var(--font-isi);
+  font-size:9.5px;
+  font-weight:600;
+  fill:var(--bs-secondary-color)
+}
+.gauge-jarum{
+  transform-origin:210px 195px;
+  transform:rotate(-90deg);
+  transition:transform .75s cubic-bezier(.22,1,.36,1)
+}
+.gauge-jarum-batang{
+  fill:var(--judul)
+}
+.gauge-pivot-luar{
+  fill:var(--judul)
+}
+.gauge-pivot-dalam{
+  fill:var(--permukaan)
+}
+.hasil-badge-skrining{
+  display:inline-flex;
+  align-items:center;
+  gap:.4rem;
+  padding:.35rem .85rem;
+  border-radius:999px;
+  font-weight:700;
+  font-size:.92rem;
+  border:1px solid transparent
+}
+.status-skrining-biru{background:#E6F2FC;color:#145A8E;border-color:#9CC8EC}
+.status-skrining-hijau{background:#E6F7EE;color:#14643A;border-color:#8CD8B0}
+.status-skrining-kuning{background:#FFF8E1;color:#8C6200;border-color:#F3D27A}
+.status-skrining-oranye{background:#FFF0E2;color:#9A4B08;border-color:#F4B882}
+.status-skrining-merah{background:#FDECEC;color:#982020;border-color:#EFA6A6}
+[data-bs-theme="dark"] .status-skrining-biru{background:#12293A;color:#8EC8F6;border-color:#2C608A}
+[data-bs-theme="dark"] .status-skrining-hijau{background:#122E22;color:#86EFAC;border-color:#2F855A}
+[data-bs-theme="dark"] .status-skrining-kuning{background:#30270E;color:#FDE047;border-color:#8A6D1F}
+[data-bs-theme="dark"] .status-skrining-oranye{background:#331F0E;color:#FDBA74;border-color:#9A521E}
+[data-bs-theme="dark"] .status-skrining-merah{background:#33181A;color:#FCA5A5;border-color:#9B2C2C}
+.legenda-gauge{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:.5rem .9rem;
+  font-size:.82rem
+}
+.legenda-item{
+  display:inline-flex;
+  align-items:center;
+  gap:.35rem
+}
+.legenda-titik{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  flex-shrink:0
+}
+@media (max-width:576px){
+  .kartu-skrining .card-title{
+    font-size:.98rem
+  }
+  .kartu-skrining .card-text{
+    font-size:.8rem
+  }
+  .kartu-skrining .btn-pilih-skrining{
+    font-size:.82rem;
+    padding:.35rem .5rem
+  }
+}
+/* ===== Akhir Halaman: Skrining Kesehatan Mandiri ===== */
